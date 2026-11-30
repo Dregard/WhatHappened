@@ -15,12 +15,14 @@ MonoBehaviour:
   ChaptersArray:
   - LevelsArray:
     - LevelId: Level1
+    - LevelId: Level2
+    - LevelId: Level3
     RewardsList:
     - {fileID: 11400000, guid: 60fcfd6a89f23d643a030dc1605891a5, type: 2}
     LevelRewardsList: []
     Title: Baking Fair
     CulpritPortrait: {fileID: 0}
-    CulpritCaption: 
+    CulpritCaption: Judge Crumble ate the cake!
     CulpritSceneImage: {fileID: 0}
     CulpritSceneCaption: 
   EvidenceFlightDuration: 0.6
@@ -32,6 +34,8 @@ MonoBehaviour:
   Levels:
   - LevelId: Level0
   - LevelId: Level1
+  - LevelId: Level2
+  - LevelId: Level3
   Tutorials: []
   LoopStartLevel: 10
   _downloadReserveCount: 3

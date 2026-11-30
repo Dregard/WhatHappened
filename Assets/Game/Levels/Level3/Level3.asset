@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level3
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: 304637ff13f56eb49b1522eb372c67a3, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: c59dcffd2595dad45a6a5e203b0bc4a4, type: 3}
+    ClueName: Creamy fork
+    IntroText: The judges' gazebo. Judge Crumble is busy with his papers... or is
+      he?
+    AnomaliesList:
+    - Id: Button
+      Image: {fileID: 21300000, guid: 09e2937f0965f174cbd7b8f238bc519e, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.49281046
+        y: 0.4111328
+        width: 0.044444446
+        height: 0.030273438
+      HudText: A button is torn off, just like the one by the forks!
+      Icon: {fileID: 21300000, guid: 3bdf76724c4ac43469d2f3e263ceb85d, type: 3}
+    - Id: Shoe
+      Image: {fileID: 21300000, guid: 4de6cb2416a3fb24ebd3b41ce44bf6ad, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.54771245
+        y: 0.15429688
+        width: 0.09019608
+        height: 0.057617188
+      HudText: Cream on his shoe. That explains the print on the grass.
+      Icon: {fileID: 21300000, guid: 9a59c610a7927134aa9d602cda780a67, type: 3}
+    - Id: Mustache
+      Image: {fileID: 21300000, guid: 4fe05f261790ba1479c25df6d7429a19, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.41830066
+        y: 0.5341797
+        width: 0.16862746
+        height: 0.059570312
+      HudText: Cream on his mustache. Need we look any further?
+      Icon: {fileID: 21300000, guid: fc9d5da89f748824dbcb00e854028bdf, type: 3}
+    - Id: Cat
+      Image: {fileID: 21300000, guid: 2d93d6a02346579448f8ee243d869ea6, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.72156864
+        y: 0.421875
+        width: 0.24575163
+        height: 0.17773438
+      HudText: The cat got some cream too.
+      Icon: {fileID: 21300000, guid: f5760126832c1ca498ec7e45afcd47a3, type: 3}
+    - Id: Ink
+      Image: {fileID: 21300000, guid: 684857e7c509d554b83f56bbda8e354c, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.21568628
+        y: 0.34472656
+        width: 0.15686275
+        height: 0.078125
+      HudText: The judge was in such a hurry he knocked over the ink.
+      Icon: {fileID: 21300000, guid: 2adb79177b9a55142a4cc50b3ce5db98, type: 3}
+    - Id: Fork
+      Image: {fileID: 21300000, guid: 43ab4a46b3f422f4fb64507c0a8fbd8e, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.21960784
+        y: 0.4716797
+        width: 0.06535948
+        height: 0.09082031
+      HudText: The fork from the judges' table, covered in strawberry cream!
+      Icon: {fileID: 21300000, guid: c59dcffd2595dad45a6a5e203b0bc4a4, type: 3}
+    StagesList:
+    - Count: 6
+      AnomalyIdsList:
+      - Button
+      - Shoe
+      - Mustache
+      - Cat
+      - Ink
+      - Fork
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      MissDuration: 0.4
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissSize: 45
+      MissColor: {r: 1, g: 0, b: 0, a: 1}
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

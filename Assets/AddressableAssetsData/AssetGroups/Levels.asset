@@ -21,6 +21,18 @@ MonoBehaviour:
     m_SerializedLabels:
     - Level
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2c01d07d0307cbb40aac75f8f8c5f88e
+    m_Address: Level2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Level
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 78057ef05fd8b6945b9c66c0e8d57b1e
+    m_Address: Level3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Level
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: afc2e44b6eb17d44b876e250f980d91e
     m_Address: Level1
     m_ReadOnly: 0

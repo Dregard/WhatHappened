@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level2
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: 89374845c168fc349bf55c7d627001dc, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: ec9105ca1347bc141bdbb99ef568b5f8, type: 3}
+    ClueName: Cream footprint
+    IntroText: The alley behind the tent. Did the thief run this way?
+    AnomaliesList:
+    - Id: Bow
+      Image: {fileID: 21300000, guid: 2644c33b67897a24685e6d61f663b8ff, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.58562094
+        y: 0.59472656
+        width: 0.15294118
+        height: 0.10644531
+      HudText: The bow from the cake box. The thief tore it off right here.
+      Icon: {fileID: 21300000, guid: 7d93a555413560748a9f2cf28b409df7, type: 3}
+    - Id: Box
+      Image: {fileID: 21300000, guid: eb99c358048e39a48b35b90d91d0c124, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.8026144
+        y: 0.2421875
+        width: 0.19738562
+        height: 0.125
+      HudText: Martha's cake box... and it's empty!
+      Icon: {fileID: 21300000, guid: d82a65e3a246ffa489d8891c834d7e73, type: 3}
+    - Id: Tommy
+      Image: {fileID: 21300000, guid: ab9473edf368ecc4db6106d34a46ba42, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.34379086
+        y: 0.3720703
+        width: 0.1254902
+        height: 0.08105469
+      HudText: That's chocolate ice cream, but the cake was strawberry. Tommy is
+        innocent.
+      Icon: {fileID: 21300000, guid: 69da68b820bbcde4c930cf99f1beb9bd, type: 3}
+    - Id: Footprint
+      Image: {fileID: 21300000, guid: dbdd4beda716656439ec6a07915ebd48, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.5071896
+        y: 0.0107421875
+        width: 0.15686275
+        height: 0.06738281
+      HudText: A grown-up's footprint, and a huge one. Who has feet that big?
+      Icon: {fileID: 21300000, guid: ec9105ca1347bc141bdbb99ef568b5f8, type: 3}
+    StagesList:
+    - Count: 4
+      AnomalyIdsList:
+      - Bow
+      - Box
+      - Tommy
+      - Footprint
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      MissDuration: 0.4
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissSize: 45
+      MissColor: {r: 1, g: 0, b: 0, a: 1}
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

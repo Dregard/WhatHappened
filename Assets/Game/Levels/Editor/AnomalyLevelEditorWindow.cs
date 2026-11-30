@@ -145,6 +145,7 @@ namespace Game.Levels.Editor
                 EditorGUILayout.PropertyField(anomaly.FindPropertyRelative("Image"));
                 EditorGUILayout.PropertyField(anomaly.FindPropertyRelative("Bounds"));
                 EditorGUILayout.PropertyField(anomaly.FindPropertyRelative("HudText"));
+                EditorGUILayout.PropertyField(anomaly.FindPropertyRelative("Icon"));
             }
             if (GUILayout.Button("Add Anomaly"))
             {
@@ -154,6 +155,7 @@ namespace Game.Levels.Editor
                 anomaly.FindPropertyRelative("Image").objectReferenceValue = null;
                 anomaly.FindPropertyRelative("Bounds").rectValue = new Rect(0.4f, 0.4f, 0.2f, 0.2f);
                 anomaly.FindPropertyRelative("HudText").stringValue = string.Empty;
+                anomaly.FindPropertyRelative("Icon").objectReferenceValue = null;
                 _selectedIndex = index;
             }
         }
