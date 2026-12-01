@@ -14,5 +14,10 @@ namespace Game.Anomalies
         public Rect Bounds;
         [Tooltip("Description displayed in the search HUD.")]
         public string HudText;
+        [Tooltip("Optional icon that flies into the bottom HUD slot and stays there once found. Empty uses Image.")]
+        public Sprite Icon;
+
+        /// <summary>Sprite shown in the HUD slot: Icon when assigned, otherwise the layer Image.</summary>
+        public Sprite SlotSprite => Icon != null ? Icon : Image;
     }
 }

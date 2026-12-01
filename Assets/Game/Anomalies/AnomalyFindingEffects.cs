@@ -86,20 +86,20 @@ namespace Game.Anomalies
                 if (elapsed < outline)
                     return;
                 if (flight == null)
-                    flight = AnomalyUi.Image("FoundFlight", transform, anomaly.Image);
+                    flight = AnomalyUi.Image("FoundFlight", transform, anomaly.SlotSprite);
                 var afterOutline = elapsed - outline;
                 image.color = new Color(1, 1, 1, 1 - Fraction(afterOutline, fade));
                 marker.canvasRenderer.SetAlpha(1 - Fraction(afterOutline, fade));
                 var fraction = Mathf.SmoothStep(0, 1, Fraction(afterOutline, flightTime));
-                var source = FitRect(AnomalyUi.LocalRect(image.rectTransform, _root), anomaly.Image);
-                var target = FitRect(AnomalyUi.LocalRect(slot.rectTransform, _root), anomaly.Image);
+                var source = FitRect(AnomalyUi.LocalRect(image.rectTransform, _root), anomaly.SlotSprite);
+                var target = FitRect(AnomalyUi.LocalRect(slot.rectTransform, _root), anomaly.SlotSprite);
                 flight.preserveAspect = true;
                 AnomalyUi.Place(flight.rectTransform, new Rect(Vector2.Lerp(source.center, target.center, fraction) -
                     Vector2.Lerp(source.size, target.size, fraction) * 0.5f, Vector2.Lerp(source.size, target.size, fraction)));
                 if (!arrived && fraction >= 1)
                 {
                     arrived = true;
-                    UiKit.MarkFound(slot, anomaly.Image);
+                    UiKit.MarkFound(slot, anomaly.SlotSprite);
                     flight.gameObject.SetActive(false);
                 }
             });

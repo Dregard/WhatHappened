@@ -15,7 +15,7 @@ MonoBehaviour:
   SearchData:
     MainImage: {fileID: 21300000, guid: 855ed19895dec2f4d9c30a943429ac5e, type: 3}
     OriginalImage: {fileID: 21300000, guid: fd426e3a93da5814186033cbb17d37aa, type: 3}
-    ClueImage: {fileID: 21300000, guid: 883bf642f143e5c41be953adf8edac27, type: 3}
+    ClueImage: {fileID: 21300000, guid: 7489e270de799bf4a9dd0f5f331d0799, type: 3}
     ClueName: Golden button
     IntroText: Grandma Martha's prize cake vanished minutes before the awards!
     AnomaliesList:
@@ -28,6 +28,7 @@ MonoBehaviour:
         width: 0.4642857
         height: 0.50375
       HudText: The cake was carried out through the back exit.
+      Icon: {fileID: 21300000, guid: 2db61ff7c2e8c5c4fbc3bba8c475e302, type: 3}
     - Id: Sign
       Image: {fileID: 21300000, guid: 7da0366d847aeaa429e7c1f15f92c71d, type: 3}
       Bounds:
@@ -37,6 +38,7 @@ MonoBehaviour:
         width: 0.2092634
         height: 0.095
       HudText: The thief was in such a hurry they knocked the sign over.
+      Icon: {fileID: 21300000, guid: 1e8045d7ecfd4bd47a8c7a2a3662992e, type: 3}
     - Id: Button
       Image: {fileID: 21300000, guid: 883bf642f143e5c41be953adf8edac27, type: 3}
       Bounds:
@@ -46,6 +48,7 @@ MonoBehaviour:
         width: 0.09709822
         height: 0.06791667
       HudText: A fancy button from someone's formal outfit.
+      Icon: {fileID: 21300000, guid: 7489e270de799bf4a9dd0f5f331d0799, type: 3}
     StagesList:
     - Count: 3
       AnomalyIdsList:
