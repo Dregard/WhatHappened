@@ -160,6 +160,7 @@ MonoBehaviour:
   _analyticsData: {fileID: 11400000, guid: 346d79adc51528a4babf142adbf20e4f, type: 2}
   _unityLifecycleSystem: {fileID: 6073694838757104823, guid: 44885d4cf75f6b944870b895ace6e428, type: 3}
   _goldCurrencyData: {fileID: 11400000, guid: 5adcf4595a5c3dd4c8f3216756e8cffc, type: 2}
+  _tutorialsData: {fileID: 11400000, guid: b7d3f1a94c2e4e60a5c8d9e1f2a3b4c6, type: 2}
   _levelControllerPrefab: {fileID: 7945856157251413809, guid: 729860671cd86c74382864c575f138ad, type: 3}
 --- !u!4 &110492022
 Transform:

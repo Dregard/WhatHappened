@@ -139,6 +139,27 @@ namespace Game.Anomalies.Tests
         }
 
         /// <summary>Builds non-overlapping normalized rectangles using a test-owned image.</summary>
+        /// <summary>Tutorial restriction accepts only the chosen anomaly, even where other rectangles overlap, and releases on clearing.</summary>
+        [Test]
+        public void RestrictedAnomalyIdAcceptsOnlyTheChosenAnomaly()
+        {
+            var data = Data(2);
+            data.AnomaliesList[0].Bounds = new Rect(0, 0, 0.3f, 0.3f);
+            data.AnomaliesList[1].Bounds = new Rect(0.5f, 0, 0.3f, 0.3f);
+            data.StagesList.Add(new AnomalyStageData { Count = 2 });
+            var search = new AnomalySearchSystem(data, 1);
+            search.Start();
+            search.IsPaused = false;
+            search.RestrictedAnomalyId = "1";
+            Assert.That(search.TryFind(new Vector2(0.1f, 0.1f)), Is.False);
+            Assert.That(search.IsFound("0"), Is.False);
+            Assert.That(search.TryFind(new Vector2(0.6f, 0.1f)), Is.True);
+            Assert.That(search.IsFound("1"), Is.True);
+            Assert.That(search.IsFound("0"), Is.False);
+            search.RestrictedAnomalyId = null;
+            Assert.That(search.TryFind(new Vector2(0.1f, 0.1f)), Is.True);
+        }
+
         private AnomalyLevelData Data(int count)
         {
             var data = new AnomalyLevelData { MainImage = _sprite };

@@ -92,6 +92,18 @@ namespace Game.Anomalies
             Refresh();
         }
 
+        /// <summary>Rectangle of the HUD original thumbnail that opens the comparison photo; null before the view is built.</summary>
+        public RectTransform PhotoThumbnailRect
+        {
+            get { return _polaroid != null ? (RectTransform)_polaroid.transform : null; }
+        }
+
+        /// <summary>Returns the on-board rectangle of a displayed anomaly, or null when it is not part of the displayed stage.</summary>
+        public RectTransform GetAnomalyRect(string id)
+        {
+            return _imagesById.TryGetValue(id, out var image) && image != null ? image.rectTransform : null;
+        }
+
         /// <summary>Disables duplicate Ready taps; the gameplay clock starts only after photo presentation finishes.</summary>
         private void OnReady()
         {

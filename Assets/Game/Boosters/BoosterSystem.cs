@@ -116,6 +116,7 @@ namespace Game.Boosters
                     _profileController.OpenBooster(booster.Kind);
                     Add(booster.Kind, booster.InitialValue);
                     OpenUnlockWindow(booster.Kind);
+                    _signalBus.Fire(new Signals.BoosterUnlocked { BoosterKind = booster.Kind });
                 }
             }
         }

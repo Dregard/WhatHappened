@@ -19,6 +19,12 @@ namespace Game.Boosters
             _audioSystem = audioSystem;
         }
 
+        /// <summary>Authored finger presentation, shared with tutorials that point at targets.</summary>
+        public AnomalyHintData FingerPresentation
+        {
+            get { return _data.Hint; }
+        }
+
         public override BoosterKind Kind { get { return BoosterKind.Compass; } }
         public override int OpenLevel { get { return _data.OpenLevel; } }
         public override int InitialValue { get { return _data.InitialValue; } }

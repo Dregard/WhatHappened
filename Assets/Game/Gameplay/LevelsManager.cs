@@ -6,7 +6,7 @@ using Game.AssetManagement;
 using Game.Camera;
 using Game.Levels;
 using Game.Profile;
-using Game.Tutorial;
+using Game.Tutorial.Triggers;
 using Game.Utils;
 using Zenject;
 using Object = UnityEngine.Object;
@@ -37,7 +37,7 @@ namespace Game.Gameplay
         private LevelData _currentLevelData;
         private DiContainer _container;
 
-        private TutorialController _tutorialController;
+        private readonly TutorialSystem _tutorialSystem;
         private int _currentLevelIndex;
 
         public int CurrentLevelIndex => _currentLevelIndex;
@@ -48,8 +48,9 @@ namespace Game.Gameplay
         public LevelsManager(AddressablesAssetSystem assetSystem, LevelProgressController progressController, MainCameraController cameraController,
             SignalBus signalBus, DiContainer container,
             GameplayProgressController gameplayProgressController, ProfileSystem profileSystem, UnityLifecycleSystem lifecycleSystem,
-            LevelController levelController, LevelContentSystem contentSystem)
+            LevelController levelController, LevelContentSystem contentSystem, TutorialSystem tutorialSystem)
         {
+            _tutorialSystem = tutorialSystem;
             _assetSystem = assetSystem;
             _levelProgressController = progressController;
             _cameraController = cameraController;
@@ -144,9 +145,6 @@ namespace Game.Gameplay
             CompletedAttempt = null;
             if (_currentLevelData.SearchData?.MainImage == null)
                 throw new InvalidOperationException("Assign SearchData.MainImage before loading this anomaly level.");
-            var tutorialData = _levelsData.Tutorials?.Find(t => t.LevelNumber == _currentLevelIndex + 1);
-            if (tutorialData.HasValue && tutorialData.Value.TutorialPrefab != null)
-                _tutorialController = _container.InstantiatePrefabForComponent<TutorialController>(tutorialData.Value.TutorialPrefab, _levelController.transform);
             await _levelController.InitializeSearch(_currentLevelData, _levelProgressController, _gameplayProgressController.CurrentLevel);
             ThrowIfTransitionInvalid(generation);
             LevelStartedEvent?.Invoke();
@@ -171,16 +169,10 @@ namespace Game.Gameplay
                 throw new OperationCanceledException("The level transition is no longer current.");
         }
 
-        /// <summary>Starts a retained general tutorial authored for the current level.</summary>
+        /// <summary>Shows tutorials activated by their triggers, one after another.</summary>
         public void CheckTutorial()
         {
-            StartAuthoredTutorial();
-        }
-
-        /// <summary>Starts the level-specific sequence, when present.</summary>
-        private void StartAuthoredTutorial()
-        {
-            _tutorialController?.StartNextStep();
+            _tutorialSystem.StartPending();
         }
 
         /// <summary>Starts removal of runtime consumers. The next load waits for deferred destruction and Addressables release.</summary>
@@ -216,12 +208,8 @@ namespace Game.Gameplay
                 return;
             }
             CurrentLevelId = null;
-            if (_tutorialController != null)
-            {
-                Object.Destroy(_tutorialController.gameObject);
-                _tutorialController = null;
-            }
-            
+            _tutorialSystem.HandleLevelUnloaded();
+
             var hasRuntimeConsumers = _levelController != null;
             if (hasRuntimeConsumers)
                 _levelController.ClearLevel();

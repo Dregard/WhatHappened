@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using Game.Purchase;
-using Game.Tutorial;
 using UnityEngine;
 
 namespace Game.Levels
@@ -23,7 +22,6 @@ namespace Game.Levels
         public PriceData RevivePrice;
         public float ReviveTimer;
         public LevelReference[] Levels;
-        public List<TutorialData> Tutorials;
         [HideInInspector, Tooltip("Legacy first loop level, kept only to migrate existing authored assets.")]
         public int LoopStartLevel;
 
@@ -58,12 +56,5 @@ namespace Game.Levels
         {
             get { return Mathf.Max(1f, _downloadRetryInterval); }
         }
-    }
-
-    [System.Serializable]
-    public struct TutorialData
-    {
-        public int LevelNumber;
-        public TutorialController TutorialPrefab;
     }
 }

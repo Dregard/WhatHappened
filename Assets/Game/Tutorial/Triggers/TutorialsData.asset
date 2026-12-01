@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1c4e7d20b3f4c58b9d6e2f0713a8c45, type: 3}
+  m_Name: TutorialsData
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Tutorial.Triggers.TutorialsData
+  Tutorials:
+  - Id: FirstSearch
+    TutorialPrefab: {fileID: 1000000000000000003, guid: 7c3a2e5d9f4b4c80a1b2c3d4e5f60711, type: 3}
+    Trigger: {fileID: 11400000, guid: 6b2f1d4c8e3a4b7f9c0d1e2f3a4b5c61, type: 2}
+  - Id: Photo
+    TutorialPrefab: {fileID: 1000000000000000013, guid: 7c3a2e5d9f4b4c80a1b2c3d4e5f60712, type: 3}
+    Trigger: {fileID: 11400000, guid: 6b2f1d4c8e3a4b7f9c0d1e2f3a4b5c62, type: 2}
+  - Id: Hint
+    TutorialPrefab: {fileID: 1000000000000000023, guid: 7c3a2e5d9f4b4c80a1b2c3d4e5f60713, type: 3}
+    Trigger: {fileID: 11400000, guid: 6b2f1d4c8e3a4b7f9c0d1e2f3a4b5c63, type: 2}

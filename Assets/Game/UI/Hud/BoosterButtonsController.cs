@@ -56,6 +56,12 @@ namespace Game.UI.Hud
             _model.SubscribeOnBoosterCountChanged?.Invoke(HandleBoosterCountChanged);
         }
 
+        /// <summary>Returns the HUD button bound to a booster kind, if it has one.</summary>
+        public bool TryGetButton(BoosterKind kind, out BoosterButtonView button)
+        {
+            return _boosterToButtonMap.TryGetValue(kind, out button);
+        }
+
         /// <summary>Refreshes stock without briefly re-enabling a button blocked by its just-started effect.</summary>
         private void HandleBoosterCountChanged(BoosterKind kind, int count)
         {

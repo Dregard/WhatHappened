@@ -34,16 +34,25 @@ namespace Game.Tutorial
             _levelProgressController = levelProgressController;
         }
 
-        private void Start()
+        /// <summary>Starts the tutorial; the default implementation runs the authored step sequence.</summary>
+        public virtual void Begin()
         {
             _cts = new CancellationTokenSource();
             foreach (var step in _steps)
             {
                 _container.Inject(step);
             }
+
+            StartNextStep();
         }
 
-        private void OnDestroy()
+        /// <summary>Reports the tutorial as successfully finished to its owner.</summary>
+        protected void RaiseCompleted()
+        {
+            Completed?.Invoke();
+        }
+
+        protected virtual void OnDestroy()
         {
             _cts?.Cancel();
             _cts?.Dispose();
@@ -62,7 +71,7 @@ namespace Game.Tutorial
             {
                 Debug.Log("[Tutorial] Tutorial finished");
                 _signalBus.Fire<Signals.TutorialCompletedSignal>();
-                Completed?.Invoke();
+                RaiseCompleted();
                 return;
             }
 

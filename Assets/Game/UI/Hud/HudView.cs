@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
+using Game.Boosters;
 using Game.Camera;
 using Game.Gameplay.Chapters;
 using Game.UI.Buttons;
@@ -47,6 +48,20 @@ namespace Game.UI.Hud
                 Priority = 5,
             },
         };
+
+        /// <summary>Rectangle of the pause button, which tutorials keep pressable.</summary>
+        public RectTransform PauseButtonRect
+        {
+            get { return (RectTransform)_pauseButton.transform; }
+        }
+
+        /// <summary>Returns the rectangle of the HUD button of a booster, tracking the actual layout.</summary>
+        public RectTransform GetBoosterButtonRect(BoosterKind kind)
+        {
+            if (_boosterButtonsController == null || !_boosterButtonsController.TryGetButton(kind, out var button))
+                return null;
+            return (RectTransform)button.transform;
+        }
 
         private void Awake()
         {

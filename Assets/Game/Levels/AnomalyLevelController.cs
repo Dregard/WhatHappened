@@ -43,6 +43,18 @@ namespace Game.Levels
                 Debug.LogWarning(warning);
         }
 
+        /// <summary>Rectangle of the HUD original thumbnail, tracking the actual layout.</summary>
+        public RectTransform PhotoThumbnailRect
+        {
+            get { return _view != null ? _view.PhotoThumbnailRect : null; }
+        }
+
+        /// <summary>Rectangle of a displayed anomaly on the board, tracking the actual layout.</summary>
+        public RectTransform GetAnomalyRect(string id)
+        {
+            return _view != null ? _view.GetAnomalyRect(id) : null;
+        }
+
         /// <summary>Routes presentation cues through the injected shared audio system and its user volume settings.</summary>
         private void PlaySfx(string id)
         {

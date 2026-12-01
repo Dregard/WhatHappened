@@ -18,6 +18,8 @@ namespace Game.Anomalies
         public bool IsPaused { get; set; }
         public bool IsCompleted { get; private set; }
         public bool IsTransitionPending { get; private set; }
+        /// <summary>When set, only the anomaly with this ID can be accepted; every other tap is a non-finding. Attempt-local, never saved.</summary>
+        public string RestrictedAnomalyId { get; set; }
         public bool IsStageFound
         {
             get
@@ -62,6 +64,8 @@ namespace Game.Anomalies
                 return false;
             foreach (var anomaly in CurrentAnomalies)
             {
+                if (RestrictedAnomalyId != null && anomaly.Id != RestrictedAnomalyId)
+                    continue;
                 if (!anomaly.Bounds.Contains(imagePoint) || !_foundIdsSet.Add(anomaly.Id))
                     continue;
                 _pendingIdsSet.Add(anomaly.Id);

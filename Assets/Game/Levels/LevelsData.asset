@@ -32,7 +32,6 @@ MonoBehaviour:
   Levels:
   - LevelId: Level0
   - LevelId: Level1
-  Tutorials: []
   LoopStartLevel: 10
   _downloadReserveCount: 3
   _loopLevelCount: 29

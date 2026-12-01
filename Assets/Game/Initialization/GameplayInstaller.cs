@@ -23,6 +23,8 @@ using Game.UI.Windows.PreloadWindow;
 using Game.UI.Windows.DownloadWaitWindow;
 using Game.Utils;
 using Game.Purchase;
+using Game.Tutorial;
+using Game.Tutorial.Triggers;
 using Game.SFX;
 using Game.UI.Windows.BoosterWindow;
 using Game.UI.Windows.BoosterUnlockWindow;
@@ -47,6 +49,7 @@ namespace Game.Initialization
         [SerializeField] private AnalyticsData _analyticsData;
         [SerializeField] private UnityLifecycleSystem _unityLifecycleSystem;
         [SerializeField] private GoldCurrencyData _goldCurrencyData;
+        [SerializeField] private TutorialsData _tutorialsData;
         
         
         [SerializeField] private LevelController _levelControllerPrefab;
@@ -133,6 +136,15 @@ namespace Game.Initialization
             Container.BindInterfacesAndSelfTo<PauseService>()
                 .AsSingle();
             
+            Container.Bind<TutorialsData>().FromInstance(_tutorialsData).AsSingle();
+            Container.Bind(typeof(ITutorialTriggerController), typeof(IDisposable))
+                .To<LevelStartTutorialTriggerController>()
+                .AsSingle();
+            Container.Bind(typeof(ITutorialTriggerController), typeof(IDisposable))
+                .To<BoosterUnlockTutorialTriggerController>()
+                .AsSingle();
+            Container.Bind<TutorialSystem>().AsSingle();
+
             Container.Bind(typeof(LevelsManager), typeof(IPausable), typeof(IDisposable))
                 .To<LevelsManager>()
                 .AsSingle();
@@ -152,6 +164,13 @@ namespace Game.Initialization
             
             Container.Bind<ProfileHolder>()
                 .To<BoostersProfileController>()
+                .FromResolve();
+
+            Container.BindInterfacesAndSelfTo<TutorialProfileController>()
+                .AsSingle();
+
+            Container.Bind<ProfileHolder>()
+                .To<TutorialProfileController>()
                 .FromResolve();
 
             Container.BindInterfacesAndSelfTo<BoosterSystem>()
@@ -339,6 +358,7 @@ namespace Game.Initialization
             Container.DeclareSignal<Gameplay.Signals.LevelAbandoned>().OptionalSubscriber();
             Container.DeclareSignal<Singals.PurchaseSucceed>().OptionalSubscriber();
             Container.DeclareSignal<Boosters.Signals.BoosterUsed>().OptionalSubscriber();
+            Container.DeclareSignal<Boosters.Signals.BoosterUnlocked>().OptionalSubscriber();
             Container.DeclareSignal<UI.Windows.Signals.ExtraTimeBoughtSignal>().OptionalSubscriber();
             Container.DeclareSignal<UI.Windows.Signals.ExtraLifeBoughtSignal>().OptionalSubscriber();
         }
