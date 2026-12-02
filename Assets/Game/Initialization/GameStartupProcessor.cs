@@ -1,4 +1,5 @@
 using Cysharp.Threading.Tasks;
+using Game.Ads;
 using Game.Analytics;
 using Game.AssetManagement;
 using Game.Gameplay;
@@ -19,12 +20,14 @@ namespace Game.Initialization
         private readonly AddressablesAssetSystem _assetSystem;
         private readonly GameplayProgressController _gameplayProgressController;
         private readonly AnalyticsInitializer _analyticsInitializer;
+        private readonly AdsSystem _adsSystem;
 
 
         public GameStartupProcessor(WindowSystem windowSystem, GameplaySystem gameplaySystem,
             ProfileSystem profileSystem, AddressablesAssetSystem assetSystem,
-            GameplayProgressController gameplayProgressController, AnalyticsInitializer analyticsInitializer)
+            GameplayProgressController gameplayProgressController, AnalyticsInitializer analyticsInitializer, AdsSystem adsSystem)
         {
+            _adsSystem = adsSystem;
             _windowSystem = windowSystem;
             _gameplaySystem = gameplaySystem;
             _profileSystem = profileSystem;
@@ -46,6 +49,7 @@ namespace Game.Initialization
             _gameplayProgressController.CheckAbandonedMissionData();
 
             await _gameplaySystem.PrepareGame(preloadModel);
+            _adsSystem.EnableBanner();
             _gameplaySystem.StartGame().Forget();
 
             return;

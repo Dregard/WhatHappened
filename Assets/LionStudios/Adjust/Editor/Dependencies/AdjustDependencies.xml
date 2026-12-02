@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <dependencies>
   <androidPackages>
-    <androidPackage spec="com.adjust.sdk:adjust-android-google-lvl:5.6.0@aar" />
+    <androidPackage spec="com.adjust.sdk:adjust-android-google-lvl:5.6.1@aar" />
   </androidPackages>
   <iosPods>
     <iosPod name="Adjust/AdjustGoogleOdm" version=">=0.0.0" minTargetSdk="12.0"/>

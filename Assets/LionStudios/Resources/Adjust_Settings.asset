@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Lion.SDKServices.Runtime::LionStudios.Suite.SdkService.Runtime.LionAdjustSettings
   EnableInitialization: 1
   iOSAdjustSdkKey: 
-  androidAdjustSdkKey: 50ax6rd2hwg0
+  androidAdjustSdkKey: mz8v4n1r4k5c
   AdjustEnvironment: 1
   AdjustLogLevel: 3
   AllowSuppressLogLevel: 1

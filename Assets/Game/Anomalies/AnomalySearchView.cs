@@ -22,9 +22,7 @@ namespace Game.Anomalies
         [SerializeField] private AnomalyBoardFrame _boardFrame;
         [SerializeField] private RectTransform _stageRoot;
         [SerializeField] private RectTransform _slotsRoot;
-        [SerializeField] private GameObject _polaroid;
-        [SerializeField] private Image _thumbnail;
-        [SerializeField] private AspectRatioFitter _thumbnailFitter;
+        [SerializeField] private PhotoFrameView _fallbackFrame; // Used only when the canvas has no HUD-authored frame (standalone level scenes); the HUD prefab normally owns it.
         [SerializeField] private TMP_Text _status;
         [SerializeField] private GameObject _taskPlate;
         [SerializeField] private TMP_Text _taskLabel;
@@ -42,6 +40,9 @@ namespace Game.Anomalies
         private const float FrameBleedPixels = 14f;
 
         public AnomalyBoosterController Boosters { get; private set; }
+        private GameObject _polaroid;
+        private Image _thumbnail;
+        private AspectRatioFitter _thumbnailFitter;
         private AnomalySearchSystem _search;
         private AnomalyLevelData _data;
         private RectTransform _picture;
@@ -71,6 +72,7 @@ namespace Game.Anomalies
         {
             _data = data;
             _search = search;
+            BindPhotoFrame(hudCanvas);
             _boardCanvas.overrideSorting = true;
             _boardCanvas.sortingLayerID = hudCanvas.sortingLayerID;
             _boardCanvas.sortingOrder = hudCanvas.sortingOrder - 1;
@@ -90,6 +92,26 @@ namespace Game.Anomalies
             _search.Changed += Refresh;
             _search.Found += PresentFinding;
             Refresh();
+        }
+
+        /// <summary>Takes the photo frame authored in the HUD prefab and draws it just above this view, so it keeps the HUD layout and stays over the search background.</summary>
+        private void BindPhotoFrame(Canvas hudCanvas)
+        {
+            var frame = hudCanvas.GetComponentInChildren<PhotoFrameView>(true);
+            if (frame == null)
+                frame = Instantiate(_fallbackFrame, hudCanvas.transform, false);            frame.transform.SetSiblingIndex(transform.GetSiblingIndex() + 1);
+            _polaroid = Instantiate(frame.Template, frame.transform, false);
+            _polaroid.name = "Polaroid";
+            _polaroid.SetActive(false);
+            _thumbnailFitter = _polaroid.GetComponentInChildren<AspectRatioFitter>(true);
+            _thumbnail = _thumbnailFitter.GetComponent<Image>();
+        }
+
+        /// <summary>Removes this level's photo frame clone from the HUD slot; the slot and its template stay for the next level.</summary>
+        private void OnDestroy()
+        {
+            if (_polaroid != null)
+                Destroy(_polaroid);
         }
 
         /// <summary>Rectangle of the HUD original thumbnail that opens the comparison photo; null before the view is built.</summary>

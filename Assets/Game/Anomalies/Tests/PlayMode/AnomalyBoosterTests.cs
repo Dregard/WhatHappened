@@ -168,7 +168,7 @@ namespace Game.Anomalies.Tests
             yield return StartAttempt();
             var boosters = _view.Boosters;
             var view = _view.GetComponent<AnomalyBoosterView>();
-            var polaroid = _view.transform.Find("Polaroid").gameObject;
+            var polaroid = _view.PhotoThumbnailRect.gameObject;
             Assert.That(Use(_photoKind), Is.True);
             Assert.That(boosters.PhotoPhase, Is.EqualTo(AnomalyPhotoPhase.Opening));
             Assert.That(polaroid.activeSelf, Is.False, "The photo leaves its place in the thumbnail together with its frame.");
@@ -233,7 +233,7 @@ namespace Game.Anomalies.Tests
             Assert.That(_search.StageIndex, Is.EqualTo(1));
             Assert.That(Use(_hintKind), Is.True);
             Assert.That(_view.Boosters.HintTarget.Id, Is.EqualTo("c"));
-            var thumbnail = _view.GetComponentsInChildren<Image>(true).First(image => image.name == "OriginalThumbnail");
+            var thumbnail = _view.PhotoThumbnailRect.GetComponentsInChildren<Image>(true).First(image => image.name == "OriginalThumbnail");
             Assert.That(thumbnail.raycastTarget, Is.True);
             var requests = 0;
             _view.PhotoRequested += () => requests++;

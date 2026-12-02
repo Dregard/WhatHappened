@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29eefae49e0d545d0bc69afc8198bd3a, type: 3}
+  m_Name: LionSettingsRegistry
+  m_EditorClassIdentifier: LionSuiteCore::LionStudios.Suite.Core.LionSettingsRegistry
+  _entries:
+  - {fileID: 11400000, guid: 853cc48eda447304ea2eaff957e3b421, type: 2}
+  - {fileID: 11400000, guid: e9065da9999d7144f8dcd2b0c332b1d3, type: 2}
+  - {fileID: 11400000, guid: 2124ec00e1932c94db79423f1fa23d1d, type: 2}
+  - {fileID: 11400000, guid: 7e274dabc2614f4419f299676e9d6fad, type: 2}
+  - {fileID: 11400000, guid: 1d479d0b088993949bd20e2955b0d0df, type: 2}
+  - {fileID: 11400000, guid: 0bd582613ee267145a7d1bcaf4e487f5, type: 2}
+  - {fileID: 11400000, guid: f81ababbc527ba54a9144e13b3e18d70, type: 2}
+  - {fileID: 11400000, guid: be073ddfa2e405e4f9248465bc2934de, type: 2}
+  - {fileID: 11400000, guid: e0d60226f6fdce64e991f7d6f6521fd2, type: 2}
+  - {fileID: 11400000, guid: f34c77f6b4d73c648ace23d84d88a45c, type: 2}
+  - {fileID: 11400000, guid: c76a2dcecc0d51e4b925c29bacd632a4, type: 2}

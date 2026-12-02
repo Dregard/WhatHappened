@@ -209,6 +209,9 @@ namespace Game.Anomalies.Tests
             foreach (var image in _view.GetComponentsInChildren<Image>(true))
                 if (image.name == name)
                     return image;
+            foreach (var image in _view.PhotoThumbnailRect.GetComponentsInChildren<Image>(true))
+                if (image.name == name)
+                    return image;
             throw new InvalidOperationException(name);
         }
 

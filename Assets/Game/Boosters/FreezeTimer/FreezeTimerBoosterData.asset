@@ -18,5 +18,5 @@ MonoBehaviour:
   InitialValue: 2
   Price: {fileID: 11400000, guid: 04a8f96f7cf205a429bde6fd55ab95e0, type: 2}
   Reward: {fileID: 11400000, guid: 60fcfd6a89f23d643a030dc1605891a5, type: 2}
-  OpenLevel: 0
+  OpenLevel: 3
   PhotosPerLevel: 3

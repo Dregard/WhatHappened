@@ -242,6 +242,9 @@ namespace Game.Initialization
                 .To<LionAdsProvider>()
                 .FromResolve();
 
+            Container.Bind<BannerLayoutModel>()
+                .AsSingle();
+
             Container.BindInterfacesAndSelfTo<AdsSystem>()
                 .AsSingle();
         }

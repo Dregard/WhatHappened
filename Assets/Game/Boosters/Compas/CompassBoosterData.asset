@@ -25,4 +25,4 @@ MonoBehaviour:
     Fingertip: {x: 0.2, y: 0.95}
     PulseDuration: 0.8
     PulseScale: 0.15
-  OpenLevel: 0
+  OpenLevel: 2

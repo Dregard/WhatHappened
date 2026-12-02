@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abb3c22e716dc4d96a5e9db4003554f7, type: 3}
   m_Name: AppSettings_Settings
   m_EditorClassIdentifier: LionSuiteCore::LionStudios.Suite.Core.LionAppSettings
-  LionSdkKey: 6a85ab857352
+  LionSdkKey: 6b0d6e6c6605
   LogLevel: 1

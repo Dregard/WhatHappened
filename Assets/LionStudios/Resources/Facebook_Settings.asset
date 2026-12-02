@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Facebook_Settings
   m_EditorClassIdentifier: Lion.SDKServices.Runtime::LionStudios.Suite.SdkService.Runtime.LionFacebookSettings
   EnableInitialization: 1
-  AppId: 4642976652689971
-  ClientToken: 1067566586455c95352ed797915d61d5
+  AppId: 1709162780554000
+  ClientToken: 53271ec0e0a0923c4c021239be581f5f

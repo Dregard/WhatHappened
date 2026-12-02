@@ -1190,6 +1190,7 @@ RectTransform:
   - {fileID: 3257181576341723281}
   - {fileID: 7455650413450966430}
   - {fileID: 7620863652767324368}
+  - {fileID: 7100000000000000002}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2291,6 +2292,24 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1001 &7100000000000000001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1594269613864767571}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4a8e1c6d2b9f47d3a5e0c7b1d9f23e68, type: 3}
+--- !u!224 &7100000000000000002 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 1882788740198243002, guid: 4a8e1c6d2b9f47d3a5e0c7b1d9f23e68, type: 3}
+  m_PrefabInstance: {fileID: 7100000000000000001}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6895082247917441095
 PrefabInstance:
   m_ObjectHideFlags: 0
