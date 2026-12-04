@@ -13,7 +13,8 @@ namespace Game.Tutorial.Guided
 
         protected override RectTransform GetTarget()
         {
-            return Level.PhotoThumbnailRect;
+            var rect = Level.PhotoThumbnailRect;
+            return rect != null && rect.gameObject.activeInHierarchy ? rect : null;
         }
     }
 }

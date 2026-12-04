@@ -42,8 +42,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5a1e0c3b7d2f4a6e8b9c0d1e2f3a4b55, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _steps: []
   _message: Tap the items that differ from the original picture.
-  _messageMin: {x: 0.06, y: 0.78}
-  _messageMax: {x: 0.94, y: 0.88}
+  _messageMin: {x: 0.06, y: 0.8}
+  _messageMax: {x: 0.94, y: 0.9}
+  _messageOffsetDown: 0
+  _fingerSprite: {fileID: 21300000, guid: 42202647951e53c4e9f6b788d8df4d31, type: 3}
+  _fingerSize: {x: 110, y: 128}
+  _fingertip: {x: 0.17, y: 0.97}
+  _plateColor: {r: 0, g: 0, b: 0, a: 0.85}
+  _plateOutlineColor: {r: 1, g: 1, b: 1, a: 1}
+  _plateOutlineWidth: 3

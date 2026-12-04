@@ -249,6 +249,26 @@ namespace Game.Anomalies.Tests
             Assert.That(old.CanPhoto, Is.False);
         }
 
+        /// <summary>Checks that a real pointer click on the HUD thumbnail reaches the view through the event hierarchy, and that ignored taps (before start, paused) request nothing.</summary>
+        [UnityTest]
+        public IEnumerator ThumbnailClickReachesPhotoRequestThroughHierarchy()
+        {
+            yield return StartAttempt();
+            var thumbnail = _view.PhotoThumbnailRect.GetComponentsInChildren<Image>(true).First(image => image.name == "OriginalThumbnail");
+            var requests = 0;
+            _view.PhotoRequested += () => requests++;
+            var data = new PointerEventData(_eventRoot.GetComponent<EventSystem>())
+                { pointerCurrentRaycast = new RaycastResult { gameObject = thumbnail.gameObject } };
+            var handler = ExecuteEvents.ExecuteHierarchy(thumbnail.gameObject, data, ExecuteEvents.pointerClickHandler);
+            Assert.That(handler, Is.Not.Null, "The thumbnail click must have a handler.");
+            Assert.That(requests, Is.EqualTo(1));
+            Assert.That(Use(_photoKind), Is.True);
+            Assert.That(Count(_photoKind), Is.EqualTo(4), "Exactly one unit spent.");
+            ExecuteEvents.ExecuteHierarchy(thumbnail.gameObject, data, ExecuteEvents.pointerClickHandler);
+            Assert.That(requests, Is.EqualTo(1), "A tap while the photo is open requests nothing.");
+            Assert.That(Count(_photoKind), Is.EqualTo(4));
+        }
+
         /// <summary>Verifies the production HUD binds only two boosters, updates icons, and follows active-effect/pause/stock gates.</summary>
         [UnityTest]
         public IEnumerator HudShowsTwoEffectsAndRefreshesAvailability()

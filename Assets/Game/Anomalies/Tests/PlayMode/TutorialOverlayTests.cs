@@ -37,7 +37,7 @@ namespace Game.Anomalies.Tests
             _texture = new Texture2D(2, 2);
             var hint = new AnomalyHintData { FingerSprite = Sprite.Create(_texture, new Rect(0, 0, 2, 2), Vector2.zero) };
             var type = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("Game.Tutorial.Guided.TutorialOverlay")).First(t => t != null);
-            var overlay = type.GetMethod("Create").Invoke(null, new object[] { canvas, "Text", hint, new Vector2(0.1f, 0.8f), new Vector2(0.9f, 0.9f) });
+            var overlay = type.GetMethod("Create").Invoke(null, new object[] { canvas, "Text", hint, new Vector2(0.1f, 0.8f), new Vector2(0.9f, 0.9f), new Color(0, 0, 0, 0.85f), Color.white, 3f });
             type.GetMethod("SetTargets").Invoke(overlay, new object[] { target, new RectTransform[] { target } });
             var isValid = type.GetMethod("IsRaycastLocationValid");
             Func<Vector2, bool> blocks = point => (bool)isValid.Invoke(overlay, new object[] { point, null });

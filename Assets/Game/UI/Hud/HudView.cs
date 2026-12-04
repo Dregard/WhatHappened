@@ -2,10 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
+using Game.Anomalies;
 using Game.Boosters;
 using Game.Camera;
 using Game.Gameplay.Chapters;
 using Game.UI.Buttons;
+using Game.UI.Windows.Elements;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -30,6 +32,7 @@ namespace Game.UI.Hud
         [SerializeField] private ChapterHudView _chapterHud;
         [SerializeField] private GameObject _searchGatedBoosterWidget;
 
+        private List<AnomalyBoardObstacle> _boardObstacles;
         private Dictionary<string, TutorialButton> _tutorialButtonsById;
         private TutorialButton _currentTutorialButton;
         
@@ -48,6 +51,34 @@ namespace Game.UI.Hud
                 Priority = 5,
             },
         };
+
+        /// <summary>HUD elements the anomaly board must stay clear of; their visible footprint is measured live, so hidden or moved elements stop reserving space.</summary>
+        public IReadOnlyList<AnomalyBoardObstacle> BoardObstacles
+        {
+            get
+            {
+                if (_boardObstacles != null)
+                    return _boardObstacles;
+                _boardObstacles = new List<AnomalyBoardObstacle>();
+                foreach (var counter in GetComponentsInChildren<CurrencyCounter>(true))
+                    _boardObstacles.Add(new AnomalyBoardObstacle((RectTransform)counter.transform));
+                foreach (var button in GetComponentsInChildren<BoosterButtonView>(true))
+                    _boardObstacles.Add(new AnomalyBoardObstacle((RectTransform)button.transform, false, IsSearchGated(button.transform)));
+                foreach (var frame in GetComponentsInChildren<PhotoFrameView>(true))
+                    _boardObstacles.Add(new AnomalyBoardObstacle((RectTransform)frame.transform, true));
+                if (_chapterHud != null)
+                    _boardObstacles.Add(new AnomalyBoardObstacle((RectTransform)_chapterHud.transform, false, true));
+                _boardObstacles.Add(new AnomalyBoardObstacle((RectTransform)_pauseButton.transform));
+                _boardObstacles.Add(new AnomalyBoardObstacle((RectTransform)_timerContainer.transform));
+                return _boardObstacles;
+            }
+        }
+
+        /// <summary>True for HUD parts that appear only once the search starts; the board reserves their space beforehand so the picture never resizes at the start.</summary>
+        private bool IsSearchGated(Transform node)
+        {
+            return _searchGatedBoosterWidget != null && node.IsChildOf(_searchGatedBoosterWidget.transform);
+        }
 
         /// <summary>Rectangle of the pause button, which tutorials keep pressable.</summary>
         public RectTransform PauseButtonRect

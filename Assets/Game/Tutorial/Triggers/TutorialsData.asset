@@ -21,4 +21,4 @@ MonoBehaviour:
     Trigger: {fileID: 11400000, guid: 6b2f1d4c8e3a4b7f9c0d1e2f3a4b5c62, type: 2}
   - Id: Hint
     TutorialPrefab: {fileID: 1000000000000000023, guid: 7c3a2e5d9f4b4c80a1b2c3d4e5f60713, type: 3}
-    Trigger: {fileID: 11400000, guid: 6b2f1d4c8e3a4b7f9c0d1e2f3a4b5c63, type: 2}
+    Trigger: {fileID: 0}

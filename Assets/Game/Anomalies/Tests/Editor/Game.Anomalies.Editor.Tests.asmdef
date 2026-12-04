@@ -1,6 +1,6 @@
 {
     "name": "Game.Anomalies.Editor.Tests",
-    "references": ["Game.Anomalies"],
+    "references": ["Game.Anomalies", "Unity.TextMeshPro", "UnityEngine.UI"],
     "includePlatforms": ["Editor"],
     "optionalUnityReferences": ["TestAssemblies"]
 }

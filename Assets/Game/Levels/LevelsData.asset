@@ -21,7 +21,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 60fcfd6a89f23d643a030dc1605891a5, type: 2}
     LevelRewardsList: []
     Title: Baking Fair
-    CulpritPortrait: {fileID: 0}
+    CulpritPortrait: {fileID: 3485254057131116331, guid: 0f2dfc6583eb38f4997793d047ceadd3, type: 3}
     CulpritCaption: Judge Crumble ate the cake!
     CulpritSceneImage: {fileID: 0}
     CulpritSceneCaption: 
@@ -29,6 +29,7 @@ MonoBehaviour:
   AllEvidenceDuration: 2.2
   CulpritRevealDuration: 2.5
   SunburstTurnSeconds: 18
+  ResultFadeSeconds: 0.35
   RevivePrice: {fileID: 11400000, guid: daa09f97a0669454495330815924a2e4, type: 2}
   ReviveTimer: 60
   Levels:

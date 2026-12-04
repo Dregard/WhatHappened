@@ -17,9 +17,23 @@ namespace Game.Tutorial.Guided
         [SerializeField, TextArea, Tooltip("English message shown at the top of the screen while the tutorial is active.")]
         private string _message;
         [SerializeField, Tooltip("Lower-left corner of the message plate in normalized screen coordinates (0..1); raise Y to move the plate up.")]
-        private Vector2 _messageMin = new Vector2(0.06f, 0.78f);
+        private Vector2 _messageMin = new Vector2(0.06f, 0.68f);
         [SerializeField, Tooltip("Upper-right corner of the message plate in normalized screen coordinates (0..1); must be above and right of the lower-left corner.")]
-        private Vector2 _messageMax = new Vector2(0.94f, 0.88f);
+        private Vector2 _messageMax = new Vector2(0.94f, 0.78f);
+        [SerializeField, Range(0f, 0.6f), Tooltip("Extra downward shift of the message plate, as a fraction of the screen height (0.1 = 10% of the screen); 0 keeps Message Min/Max as is, larger values move the plate lower. Must keep the plate clear of the target area.")]
+        private float _messageOffsetDown;
+        [SerializeField, Tooltip("Sprite of the pointing finger used by this tutorial; when empty the finger of the Hint booster is used.")]
+        private Sprite _fingerSprite;
+        [SerializeField, Tooltip("Finger width and height in canvas units; both must be positive. Applies only with a Finger Sprite.")]
+        private Vector2 _fingerSize = new Vector2(110f, 128f);
+        [SerializeField, Tooltip("Normalized fingertip location inside the Finger Sprite from its bottom-left corner (0..1); the tip is placed at the target center. Applies only with a Finger Sprite.")]
+        private Vector2 _fingertip = new Vector2(0.17f, 0.97f);
+        [SerializeField, Tooltip("Fill color of the message plate including its opacity (alpha 0 = invisible, 1 = fully opaque); lower alpha lets the game show through, higher improves text contrast.")]
+        private Color _plateColor = new Color(0f, 0f, 0f, 0.85f);
+        [SerializeField, Tooltip("Color of the outline drawn around the message plate; its alpha sets the outline opacity.")]
+        private Color _plateOutlineColor = Color.white;
+        [SerializeField, Min(0f), Tooltip("Thickness of the plate outline in canvas pixels; 0 hides the outline.")]
+        private float _plateOutlineWidth = 3f;
 
         private HudView _hud;
         private WindowSystem _windowSystem;
@@ -91,6 +105,12 @@ namespace Game.Tutorial.Guided
             var token = this.GetCancellationTokenOnDestroy();
             var compass = BoosterSystem.Boosters.OfType<CompassBooster>().FirstOrDefault();
             var finger = compass != null ? compass.FingerPresentation : null;
+            if (finger != null && _fingerSprite != null)
+                finger = new AnomalyHintData
+                {
+                    FingerSprite = _fingerSprite, FingerSize = _fingerSize, Fingertip = _fingertip,
+                    PulseDuration = finger.PulseDuration, PulseScale = finger.PulseScale
+                };
             if (!AnomalyBoosterController.IsValidHint(finger))
             {
                 Debug.LogError("[Tutorial] The hint finger presentation is missing or invalid, so the pointer cannot be shown.");
@@ -100,7 +120,8 @@ namespace Game.Tutorial.Guided
             await UniTask.WaitUntil(IsReadyToStart, cancellationToken: token);
             _isActive = true;
             var target = OnStepStarted();
-            _overlay = TutorialOverlay.Create(_hud.HudCanvas, _message, finger, _messageMin, _messageMax);
+            _overlay = TutorialOverlay.Create(_hud.HudCanvas, _message, finger,
+                new Vector2(_messageMin.x, _messageMin.y - _messageOffsetDown), new Vector2(_messageMax.x, _messageMax.y - _messageOffsetDown), _plateColor, _plateOutlineColor, _plateOutlineWidth);
             _overlay.SetTargets(target, target, _hud.PauseButtonRect);
         }
 

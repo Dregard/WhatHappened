@@ -115,7 +115,8 @@ namespace Game.Levels
             _isTimerFrozen = false;
             ResetWarningState();
             AnomalyLevel = new AnomalyLevelController(_hudView != null ? _hudView.HudCanvas : _canvas, _searchViewPrefab, data.SearchData, progress, () => _isStarted = true,
-                id => _audioSystem?.PlaySfx(id), id => _audioSystem?.StopSfx(id), _container != null ? _container.InjectGameObject : (Action<GameObject>)null);
+                id => _audioSystem?.PlaySfx(id), id => _audioSystem?.StopSfx(id), _container != null ? _container.InjectGameObject : (Action<GameObject>)null,
+                _hudView != null ? _hudView.BoardObstacles : null);
             return UniTask.CompletedTask;
         }
 

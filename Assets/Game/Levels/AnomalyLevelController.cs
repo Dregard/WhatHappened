@@ -22,7 +22,8 @@ namespace Game.Levels
 
         /// <summary>Owns attempt-local search and its view; completion is forwarded only after all presentation gates.</summary>
         public AnomalyLevelController(Canvas canvas, AnomalySearchView viewPrefab, AnomalyLevelData data, LevelProgressController progress, Action start,
-            Action<string> playSfx = null, Action<string> stopSfx = null, Action<GameObject> inject = null)
+            Action<string> playSfx = null, Action<string> stopSfx = null, Action<GameObject> inject = null,
+            IReadOnlyList<AnomalyBoardObstacle> hudObstacles = null)
         {
             ClueImage = data.ClueImage;
             ClueName = data.ClueName;
@@ -34,7 +35,7 @@ namespace Game.Levels
             _stopSfx = stopSfx;
             _progress.Start(1);
             _progress.SetCompletionBlocked(true);
-            _view = AnomalySearchView.Create(canvas, viewPrefab, data, Search, inject);
+            _view = AnomalySearchView.Create(canvas, viewPrefab, data, Search, inject, hudObstacles);
             _view.Ready += Start;
             _view.SfxRequested += PlaySfx;
             _view.PhotoRequested += RequestPhoto;

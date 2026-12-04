@@ -12,6 +12,7 @@ namespace Game.Tutorial.Guided
         /// <summary>Alpha of the blocker; a fully transparent graphic would be culled and stop catching taps.</summary>
         private const float BlockerAlpha = 0.01f;
 
+
         /// <summary>Normalized screen gap kept between the finger and the message plate when the plate is moved away from the finger.</summary>
         private const float PlateGap = 0.01f;
 
@@ -28,14 +29,15 @@ namespace Game.Tutorial.Guided
         private readonly Vector3[] _corners = new Vector3[4];
 
         /// <summary>Creates the layer above the HUD, showing the message at the given normalized screen area.</summary>
-        public static TutorialOverlay Create(Canvas hudCanvas, string message, AnomalyHintData fingerData, Vector2 textMin, Vector2 textMax)
+        public static TutorialOverlay Create(Canvas hudCanvas, string message, AnomalyHintData fingerData, Vector2 textMin, Vector2 textMax,
+            Color plateColor, Color outlineColor, float outlineWidth)
         {
             var root = new GameObject("TutorialOverlay", typeof(RectTransform), typeof(CanvasRenderer), typeof(Canvas),
                 typeof(GraphicRaycaster), typeof(Image), typeof(TutorialOverlay));
             root.layer = hudCanvas.gameObject.layer;
             root.transform.SetParent(hudCanvas.transform, false);
             var overlay = root.GetComponent<TutorialOverlay>();
-            overlay.Build(hudCanvas, message, fingerData, textMin, textMax);
+            overlay.Build(hudCanvas, message, fingerData, textMin, textMax, plateColor, outlineColor, outlineWidth);
             return overlay;
         }
 
@@ -60,7 +62,8 @@ namespace Game.Tutorial.Guided
             return true;
         }
 
-        private void Build(Canvas hudCanvas, string message, AnomalyHintData fingerData, Vector2 textMin, Vector2 textMax)
+        private void Build(Canvas hudCanvas, string message, AnomalyHintData fingerData, Vector2 textMin, Vector2 textMax,
+            Color plateColor, Color outlineColor, float outlineWidth)
         {
             _camera = hudCanvas.worldCamera;
             _fingerData = fingerData;
@@ -75,7 +78,9 @@ namespace Game.Tutorial.Guided
             blocker.raycastTarget = true;
 
             var plate = AnomalyUi.Image("MessagePlate", transform);
-            plate.color = new Color(0, 0, 0, 0.65f);
+            plate.color = plateColor;
+            if (outlineWidth > 0f)
+                BuildOutline(plate.transform, outlineColor, outlineWidth);
             _plateRect = plate.rectTransform;
             _plateMin = textMin;
             _plateMax = textMax;
@@ -88,8 +93,36 @@ namespace Game.Tutorial.Guided
             _fingerRect = _finger.rectTransform;
             _fingerRect.anchorMin = _fingerRect.anchorMax = new Vector2(0.5f, 0.5f);
             _fingerRect.pivot = fingerData.Fingertip;
-            _fingerRect.sizeDelta = fingerData.FingerSize;
+            _fingerRect.sizeDelta = fingerData.GuideFingerSize;
             _finger.enabled = false;
+        }
+
+        /// <summary>Draws the plate outline as four edge strips, so the translucent plate fill is not tinted by the outline color.</summary>
+        private static void BuildOutline(Transform plate, Color color, float width)
+        {
+            for (var i = 0; i < 4; i++)
+            {
+                var edge = AnomalyUi.Image("Outline" + i, plate);
+                edge.color = color;
+                var rect = edge.rectTransform;
+                var isHorizontal = i < 2;
+                var side = i % 2;
+                if (isHorizontal)
+                {
+                    rect.anchorMin = new Vector2(0, side);
+                    rect.anchorMax = new Vector2(1, side);
+                    rect.pivot = new Vector2(0.5f, side);
+                    rect.sizeDelta = new Vector2(0, width);
+                }
+                else
+                {
+                    rect.anchorMin = new Vector2(side, 0);
+                    rect.anchorMax = new Vector2(side, 1);
+                    rect.pivot = new Vector2(side, 0.5f);
+                    rect.sizeDelta = new Vector2(width, 0);
+                }
+                rect.anchoredPosition = Vector2.zero;
+            }
         }
 
         /// <summary>Keeps the fingertip on the target's actual position and pulses it in real time, so the animation runs under any pause.</summary>

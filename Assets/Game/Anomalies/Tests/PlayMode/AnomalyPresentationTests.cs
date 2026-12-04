@@ -104,6 +104,12 @@ namespace Game.Anomalies.Tests
                 {
                     sawHiddenSwap = true;
                     Assert.That(veil.color.a, Is.EqualTo(1).Within(0.0001f));
+                    var polaroid = _canvas.transform.Find("Polaroid") ?? _canvas.GetComponentInChildren<PhotoFrameView>(true).transform.Find("Polaroid");
+                    Assert.That(polaroid.IsChildOf(_view.transform), Is.False);
+                    var frameRoot = polaroid;
+                    while (frameRoot.parent != _view.transform.parent)
+                        frameRoot = frameRoot.parent;
+                    Assert.That(frameRoot.GetSiblingIndex(), Is.LessThan(_view.transform.GetSiblingIndex()), "Polaroid must draw under the blackout veil.");
                     Assert.That(_search.TryFind(_data.AnomaliesList[2].Bounds.center), Is.False);
                     break;
                 }
@@ -194,12 +200,78 @@ namespace Game.Anomalies.Tests
             }
         }
 
+        /// <summary>Checks that the start finger is absent for the first five idle seconds, then shows enlarged without taking taps, and never returns after the start tap or in a destroyed attempt.</summary>
+        [UnityTest]
+        public IEnumerator StartFingerAppearsAfterIdleDelayAndStaysHiddenAfterStart()
+        {
+            Assert.That(_data.Presentation.StartFingerDelay, Is.EqualTo(5f));
+            var finger = FindImage("Finger");
+            var startTime = Time.unscaledTime;
+            yield return new WaitForSecondsRealtime(4.5f);
+            Assert.That(finger.enabled, Is.False, "No finger during the first 5 seconds.");
+            yield return Until(() => finger.enabled);
+            Assert.That(Time.unscaledTime - startTime, Is.GreaterThanOrEqualTo(5f));
+            Assert.That(finger.raycastTarget, Is.False);
+            Assert.That(finger.rectTransform.sizeDelta, Is.EqualTo(new Vector2(110, 128) * AnomalyHintData.GuideScale));
+            var pulseA = finger.rectTransform.localScale.x;
+            yield return new WaitForSecondsRealtime(0.2f);
+            Assert.That(finger.rectTransform.localScale.x, Is.Not.EqualTo(pulseA), "Finger animates.");
+            _view.GetComponentInChildren<Button>(true).onClick.Invoke();
+            yield return Until(() => _search.IsStarted);
+            yield return new WaitForSecondsRealtime(0.3f);
+            Assert.That(finger.enabled, Is.False, "Finger hidden after start.");
+            Assert.That(finger.gameObject.activeInHierarchy, Is.False);
+            Object.DestroyImmediate(_view.gameObject);
+            CreateAttempt();
+            yield return null;
+            Assert.That(FindImage("Finger").enabled, Is.False, "New level restarts the delay.");
+        }
+
+        /// <summary>Checks that a visible HUD element covering the top of the screen keeps the picture and frame clear, that the picture stays unstretched with taps mapped to it, that the layout is frozen during the photo flight, and that hiding the element returns the space.</summary>
+        [UnityTest]
+        public IEnumerator BoardStaysClearOfVisibleHud()
+        {
+            var hud = new GameObject("HudBlock", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            hud.transform.SetParent(_canvas.transform, false);
+            var hudRect = (RectTransform)hud.transform;
+            hudRect.anchorMin = new Vector2(0f, 0.6f);
+            hudRect.anchorMax = Vector2.one;
+            hudRect.offsetMin = hudRect.offsetMax = Vector2.zero;
+            hud.GetComponent<Image>().color = Color.white;
+            Object.DestroyImmediate(_view.gameObject);
+            CreateAttempt(new[] { new AnomalyBoardObstacle(hudRect) });
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            var viewRect = (RectTransform)_view.transform;
+            var picture = AnomalyUi.LocalRect(FindImage("Original").rectTransform, viewRect);
+            var frame = AnomalyUi.LocalRect(FindImage("BoardFrame").rectTransform, viewRect);
+            var block = AnomalyUi.LocalRect(hudRect, viewRect);
+            Assert.That(frame.yMax, Is.LessThanOrEqualTo(block.yMin + 0.5f), "Frame must not run under the HUD.");
+            Assert.That(picture.width / picture.height, Is.EqualTo(2f).Within(0.01f), "Picture keeps its aspect.");
+            var cutHeight = picture.height;
+            var ready = _view.GetComponentInChildren<Button>(true);
+            ready.onClick.Invoke();
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            var during = AnomalyUi.LocalRect(FindImage("Original").rectTransform, viewRect);
+            Assert.That(during.center.y, Is.EqualTo(picture.center.y).Within(0.5f), "Layout is frozen while the photo flies.");
+            yield return Until(() => _search.IsStarted);
+            hud.SetActive(false);
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            var freed = AnomalyUi.LocalRect(FindImage("Original").rectTransform, viewRect);
+            Assert.That(freed.height, Is.EqualTo(cutHeight).Within(0.5f), "The board is placed once; hiding the HUD later does not resize it.");
+            var board = FindImage("Original");
+            Click(board, new Vector2(0.15f, 0.2f), board.gameObject);
+            Assert.That(_search.IsFound("a"), Is.True, "Tap inside the displayed picture finds the anomaly.");
+        }
+
         /// <summary>Connects the same Ready contract as the production controller without application services.</summary>
-        private void CreateAttempt()
+        private void CreateAttempt(IReadOnlyList<AnomalyBoardObstacle> obstacles = null)
         {
             _search = new AnomalySearchSystem(_data, 1);
             _view = AnomalySearchView.Create(_canvas,
-                UnityEditor.AssetDatabase.LoadAssetAtPath<AnomalySearchView>("Assets/Game/Anomalies/AnomalySearch.prefab"), _data, _search);
+                UnityEditor.AssetDatabase.LoadAssetAtPath<AnomalySearchView>("Assets/Game/Anomalies/AnomalySearch.prefab"), _data, _search, null, obstacles);
             _view.Ready += _search.Start;
         }
 

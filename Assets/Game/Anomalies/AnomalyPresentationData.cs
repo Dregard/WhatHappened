@@ -22,6 +22,8 @@ namespace Game.Anomalies
         public int FlickerCount = 2;
         [Min(0), Tooltip("Seconds to hold full black around the stage replacement.")]
         public float BlackoutDuration = 0.12f;
+        [Min(0), Tooltip("Real seconds the level may wait for the first tap before the animated start finger appears.")]
+        public float StartFingerDelay = 5f;
         [Tooltip("Color of the progressively drawn finding marker.")]
         public Color MarkerColor = new(0.3f, 1f, 0.5f, 1f);
         [Min(1), Tooltip("Base brush width in local UI units; the stroke varies from about 0.6x to 3x of it and scales with the field.")]

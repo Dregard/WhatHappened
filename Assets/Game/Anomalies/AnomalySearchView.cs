@@ -35,6 +35,8 @@ namespace Game.Anomalies
         [SerializeField] private AnomalyBoosterView _boosterView;
         [SerializeField] private Image _stageImageTemplate;
         [SerializeField] private Image _slotTemplate;
+        [SerializeField] private Image _startFinger; // Passive finger under the Ready button; shown only after the idle delay and only before the search starts.
+        [SerializeField] private AnomalyHintData _startFingerData;
 
         /// <summary>Sprite pixels by which the photo extends beneath the frame body past the slice border.</summary>
         private const float FrameBleedPixels = 14f;
@@ -56,19 +58,21 @@ namespace Game.Anomalies
         private AnomalyMissLimiter _missLimiter;
         private Vector2? _tapRoot;
         private GameObject _lockOverlay;
+        private bool _isStartFingerDue;
 
-        /// <summary>Instantiates the prefab on the HUD canvas: HUD elements share its level, the board sits just beneath it.</summary>
-        public static AnomalySearchView Create(Canvas canvas, AnomalySearchView prefab, AnomalyLevelData data, AnomalySearchSystem search, Action<GameObject> inject = null)
+        /// <summary>Instantiates the prefab on the HUD canvas: HUD elements share its level, the board sits just beneath it. <paramref name="hudObstacles"/> are the HUD elements the board must stay clear of.</summary>
+        public static AnomalySearchView Create(Canvas canvas, AnomalySearchView prefab, AnomalyLevelData data, AnomalySearchSystem search, Action<GameObject> inject = null,
+            IReadOnlyList<AnomalyBoardObstacle> hudObstacles = null)
         {
             var view = Instantiate(prefab, canvas.transform, false);
             view.name = "AnomalySearch";
             inject?.Invoke(view.gameObject);
-            view.Initialize(canvas, data, search);
+            view.Initialize(canvas, data, search, hudObstacles);
             return view;
         }
 
         /// <summary>Fills the prefab's board and thumbnail with the level and starts listening to the search; tapping the start prompt begins the photo sequence.</summary>
-        private void Initialize(Canvas hudCanvas, AnomalyLevelData data, AnomalySearchSystem search)
+        private void Initialize(Canvas hudCanvas, AnomalyLevelData data, AnomalySearchSystem search, IReadOnlyList<AnomalyBoardObstacle> hudObstacles)
         {
             _data = data;
             _search = search;
@@ -76,14 +80,28 @@ namespace Game.Anomalies
             _boardCanvas.overrideSorting = true;
             _boardCanvas.sortingLayerID = hudCanvas.sortingLayerID;
             _boardCanvas.sortingOrder = hudCanvas.sortingOrder - 1;
+            // The board is placed exactly once, here, before the first rendered frame; later HUD changes never resize it.
+            Canvas.ForceUpdateCanvases();
+            var boardLayout = new AnomalyBoardLayout((RectTransform)_boardFrame.transform, _boardFrame.Spacing, CollectObstacles(hudObstacles));
+            boardLayout.Refresh();
             _board.sprite = data.PhotoImage;
             AnomalyUi.SetAspect(_boardFitter, data.PhotoImage);
+            // The picture reaches its final fitted rectangle before the first rendered frame, so the player never sees it adjust.
+            Canvas.ForceUpdateCanvases();
             _boardFrame.Fit();
             _picture = _board.rectTransform;
+#if UNITY_EDITOR
+            var boardSpacing = _boardFrame.Spacing;
+            Debug.Log($"[AnomalyBoard] screen {((RectTransform)_boardFrame.transform.parent).rect.size}, picture {_picture.rect.size}, " +
+                      $"margin {boardSpacing.ScreenMargin}, hudOffset top {boardSpacing.HudOffsetTop} bottom {boardSpacing.HudOffsetBottom}, frame border {boardSpacing.Padding}, " +
+                      $"free area {((RectTransform)_boardFrame.transform).rect.size} at y[{AnomalyUi.LocalRect((RectTransform)_boardFrame.transform, (RectTransform)_boardFrame.transform.parent).yMin:F0}.." +
+                      $"{AnomalyUi.LocalRect((RectTransform)_boardFrame.transform, (RectTransform)_boardFrame.transform.parent).yMax:F0}]. Obstacles: {boardLayout.Describe()}");
+#endif
             _thumbnail.sprite = data.PhotoImage;
             AnomalyUi.SetAspect(_thumbnailFitter, data.PhotoImage);
             _thumbnail.raycastTarget = true;
             _readyButton.onClick.AddListener(OnReady);
+            PrepareStartFinger();
             Boosters = new AnomalyBoosterController(search);
             _boosterView.Initialize(Boosters, search, _picture, data.PhotoImage, _polaroid, data.Presentation);
             _effects.Initialize(search, data);
@@ -94,15 +112,65 @@ namespace Game.Anomalies
             Refresh();
         }
 
-        /// <summary>Takes the photo frame authored in the HUD prefab and draws it just above this view, so it keeps the HUD layout and stays over the search background.</summary>
+        /// <summary>Places the hidden start finger at the center of its authored area, enlarged like the tutorial fingers, and schedules its appearance.</summary>
+        private void PrepareStartFinger()
+        {
+            var rect = _startFinger.rectTransform;
+            var center = (rect.anchorMin + rect.anchorMax) * 0.5f;
+            rect.anchorMin = rect.anchorMax = center;
+            rect.pivot = _startFingerData.Fingertip;
+            rect.sizeDelta = _startFingerData.GuideFingerSize;
+            rect.anchoredPosition = Vector2.zero;
+            _startFinger.sprite = _startFingerData.FingerSprite;
+            _startFinger.raycastTarget = false;
+            _startFinger.enabled = false;
+            StartCoroutine(ScheduleStartFinger());
+        }
+
+        /// <summary>Waits the idle delay in real time and arms the finger unless the level has already begun.</summary>
+        private IEnumerator ScheduleStartFinger()
+        {
+            yield return new WaitForSecondsRealtime(_data.Presentation.StartFingerDelay);
+            _isStartFingerDue = !_search.IsStarted && !_isPhotographing;
+        }
+
+        /// <summary>Shows and pulses the start finger while it is due and the level has not begun; the first tap hides it for the rest of the level.</summary>
+        private void UpdateStartFinger()
+        {
+            if (_isStartFingerDue && (_search.IsStarted || _isPhotographing))
+                _isStartFingerDue = false;
+            var isVisible = _isStartFingerDue && !_search.IsPaused;
+            _startFinger.enabled = isVisible;
+            if (!isVisible)
+                return;
+            var pulse = Mathf.PingPong(Time.unscaledTime / _startFingerData.PulseDuration * 2, 1) * _startFingerData.PulseScale;
+            _startFinger.rectTransform.localScale = Vector3.one * (1 - pulse);
+        }
+
+        /// <summary>HUD obstacles plus this view's own plates and slot row, which share the screen with the board.</summary>
+        private List<AnomalyBoardObstacle> CollectObstacles(IReadOnlyList<AnomalyBoardObstacle> hudObstacles)
+        {
+            var result = new List<AnomalyBoardObstacle>();
+            if (hudObstacles != null)
+                result.AddRange(hudObstacles);
+            result.Add(new AnomalyBoardObstacle((RectTransform)_taskPlate.transform));
+            result.Add(new AnomalyBoardObstacle((RectTransform)_narrativePlate.transform));
+            result.Add(new AnomalyBoardObstacle(_slotsRoot, true));
+            return result;
+        }
+
+        /// <summary>Takes the photo frame authored in the HUD prefab and draws it just below this view, so the view's shutter/blackout veil covers the whole frame while it stays over the search background.</summary>
         private void BindPhotoFrame(Canvas hudCanvas)
         {
             var frame = hudCanvas.GetComponentInChildren<PhotoFrameView>(true);
             if (frame == null)
-                frame = Instantiate(_fallbackFrame, hudCanvas.transform, false);            frame.transform.SetSiblingIndex(transform.GetSiblingIndex() + 1);
+                frame = Instantiate(_fallbackFrame, hudCanvas.transform, false);
+            // The frame sits before this view in the HUD, so moving it to the view's own index would land it after the view (the view shifts down on removal).
+            frame.transform.SetSiblingIndex(Mathf.Max(0, transform.GetSiblingIndex() - 1));
             _polaroid = Instantiate(frame.Template, frame.transform, false);
             _polaroid.name = "Polaroid";
             _polaroid.SetActive(false);
+            _polaroid.AddComponent<PhotoThumbnailTap>().Bind(RequestPhoto);
             _thumbnailFitter = _polaroid.GetComponentInChildren<AspectRatioFitter>(true);
             _thumbnail = _thumbnailFitter.GetComponent<Image>();
         }
@@ -142,7 +210,6 @@ namespace Game.Anomalies
         {
             RequestSfx(_data.Presentation.PhotoSfx);
             var root = (RectTransform)_effects.transform;
-            Canvas.ForceUpdateCanvases();
             FitFrameToPhoto();
             var flight = CreateFramedFlight(root, out var photoOffset, out var photoSize);
             // The flying frame covers the board, so the field and its anomaly layers are prepared unseen and are in place the moment the frame leaves.
@@ -199,21 +266,12 @@ namespace Game.Anomalies
             var grow = Mathf.Max((photo.x + 2 * bleed) / photo.x, (photo.y + 2 * bleed) / photo.y) - 1f;
             area.offsetMin = -photo * grow * 0.5f;
             area.offsetMax = photo * grow * 0.5f;
-            var label = _polaroid.GetComponentInChildren<TMP_Text>(true);
-            if (label != null)
-            {
-                // The caption stays inside the bottom strip, whose thickness is fixed by the border.
-                var caption = (RectTransform)label.transform.parent;
-                var strip = border.y * unit / frame.y;
-                caption.anchorMin = new Vector2(caption.anchorMin.x, strip * 0.3f);
-                caption.anchorMax = new Vector2(caption.anchorMax.x, strip * 0.86f);
-                caption.offsetMin = caption.offsetMax = Vector2.zero;
-            }
             var overlay = AnomalyUi.Image("Frame", root, sprite);
             overlay.type = Image.Type.Sliced;
             overlay.fillCenter = false;
             overlay.pixelsPerUnitMultiplier = 1f / (overlay.pixelsPerUnit * unit);
             overlay.transform.SetSiblingIndex(1);
+            overlay.raycastTarget = true;
             _polaroid.GetComponent<Image>().enabled = false;
         }
 
@@ -242,14 +300,20 @@ namespace Game.Anomalies
             return flight;
         }
 
+        /// <summary>Asks the economy to open the comparison photo; ignored until the search runs and while paused, photographing or already open.</summary>
+        private void RequestPhoto()
+        {
+            if (_search.IsStarted && !_isPhotographing && !_search.IsPaused && !Boosters.IsPhotoOpen)
+                PhotoRequested?.Invoke();
+        }
+
         /// <summary>A tap on the HUD photo requests the comparison view once the search is running; otherwise only the fitted board's own raycast counts, excluding UI, letterboxing and presentation-locked taps.</summary>
         public void OnPointerClick(PointerEventData eventData)
         {
             var hit = eventData.pointerCurrentRaycast.gameObject;
             if (hit != null && hit.transform.IsChildOf(_polaroid.transform))
             {
-                if (_search.IsStarted && !_isPhotographing && !_search.IsPaused && !Boosters.IsPhotoOpen)
-                    PhotoRequested?.Invoke();
+                RequestPhoto();
                 return;
             }
             if (eventData.pointerCurrentRaycast.gameObject != _board.gameObject || !_search.IsStarted ||
@@ -301,6 +365,7 @@ namespace Game.Anomalies
         /// <summary>Ends the lock by real time, with a clean counter.</summary>
         private void Update()
         {
+            UpdateStartFinger();
             if (_lockOverlay != null && !_missLimiter.IsLocked(Time.unscaledTime))
             {
                 _missLimiter.Reset();
@@ -449,6 +514,7 @@ namespace Game.Anomalies
             HideLock();
             StopAllCoroutines();
             _narrativeRoutine = null;
+            _isStartFingerDue = false;
             if (_search != null)
             {
                 _search.Changed -= Refresh;
