@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level12
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: 786430aac2113d8469694b1b9a667b9b, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: acf35b8ba31497143b05e65985172bbd, type: 3}
+    ClueName: Flower basket
+    IntroText: The wedding ring vanished from its cushion a minute before the vows!
+    AnomaliesList:
+    - Id: Chair
+      Image: {fileID: 21300000, guid: 744866c8a2ee12145b2e7ad449fb180b, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.17385621
+        y: 0.10839844
+        width: 0.40261438
+        height: 0.24609375
+      HudText: Someone jumped up in a hurry.
+      Icon: {fileID: 21300000, guid: cb6ada35ac2f0bc45b0c09e045bee48f, type: 3}
+    - Id: Rose
+      Image: {fileID: 21300000, guid: 4a3cd8da3b566144e96c25dc90d79ec2, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.32418302
+        y: 0.6796875
+        width: 0.07189543
+        height: 0.0546875
+      HudText: A swapped rose? No, the decorator made a mistake.
+      Icon: {fileID: 21300000, guid: 7a9ab20d9babf0c4fa0e0682847bc51d, type: 3}
+    - Id: Cage
+      Image: {fileID: 21300000, guid: 0735f3ed3fb32994e9252a08295fa020, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.8039216
+        y: 0.65625
+        width: 0.18431373
+        height: 0.15527344
+      HudText: The doves flew out too early.
+      Icon: {fileID: 21300000, guid: 41c99a7412ca0c14d9ef928bd8e24d68, type: 3}
+    - Id: Violin
+      Image: {fileID: 21300000, guid: 74be227b530678443b6995e62f0c50a6, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.06797386
+        y: 0.6894531
+        width: 0.20130719
+        height: 0.15136719
+      HudText: The violinist was so flustered he lost his bow.
+      Icon: {fileID: 21300000, guid: 1e75722d0e8e92e41867dd2d7e405806, type: 3}
+    - Id: Basket
+      Image: {fileID: 21300000, guid: b734a93242827c3469919dad31ac795b, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.80784315
+        y: 0.34570312
+        width: 0.19215687
+        height: 0.107421875
+      HudText: The flower girl's basket... but where is the flower girl?
+      Icon: {fileID: 21300000, guid: acf35b8ba31497143b05e65985172bbd, type: 3}
+    StagesList:
+    - Count: 5
+      AnomalyIdsList:
+      - Chair
+      - Rose
+      - Cage
+      - Violin
+      - Basket
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

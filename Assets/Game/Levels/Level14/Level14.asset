@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level14
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: 9a8f212591697cb4f871ea459655559d, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: 741cbc9032f97c643bca4aec327dfaeb, type: 3}
+    ClueName: Wedding ring
+    IntroText: The playroom. The princess doll is all dressed up.
+    AnomaliesList:
+    - Id: Dollhouse
+      Image: {fileID: 21300000, guid: 150b0d4b66ef5544482c2b74a92b9172, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.6784314
+        y: 0.22753906
+        width: 0.32156864
+        height: 0.25
+      HudText: Someone was getting the dollhouse ready for a celebration.
+      Icon: {fileID: 21300000, guid: 6ef644aa71dd00a4fbf70cfcf072bdce, type: 3}
+    - Id: Bear
+      Image: {fileID: 21300000, guid: b843bed7cb32a5242b5661457c8074e6, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.03660131
+        y: 0.47851562
+        width: 0.30718955
+        height: 0.22167969
+      HudText: Looks like the bear is getting married too.
+      Icon: {fileID: 21300000, guid: fb6a00bf78687004a921a002362f5f58, type: 3}
+    - Id: Curtain
+      Image: {fileID: 21300000, guid: 7c7cc4b64b74fb540b8ddd270db027e7, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.45751634
+        y: 0.47753906
+        width: 0.30457518
+        height: 0.42382812
+      HudText: The game was a secret.
+      Icon: {fileID: 21300000, guid: cb10474e2d5c2d345877c66e2049cdb7, type: 3}
+    - Id: Pyramid
+      Image: {fileID: 21300000, guid: a2134473a5a1d8f4bb52327a13bb9ca7, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.5267974
+        y: 0.07128906
+        width: 0.32156864
+        height: 0.14941406
+      HudText: The pyramid rings are too small. A real one was needed.
+      Icon: {fileID: 21300000, guid: bbb20fc96f6dda64ea8df41ca88ac27d, type: 3}
+    - Id: Ball
+      Image: {fileID: 21300000, guid: 61172837bf3870a4bade7b28e035f692, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.32941177
+        y: 0.19042969
+        width: 0.16209151
+        height: 0.14453125
+      HudText: Someone took the ball. They were playing here just now.
+      Icon: {fileID: 21300000, guid: c7bd42cc250470e49b071100f05dc3d0, type: 3}
+    - Id: Ring
+      Image: {fileID: 21300000, guid: 37262a90b9115b043bc1c3261ce3e21b, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.2784314
+        y: 0.047851562
+        width: 0.19084968
+        height: 0.13183594
+      HudText: 'There it is: the wedding ring!'
+      Icon: {fileID: 21300000, guid: 741cbc9032f97c643bca4aec327dfaeb, type: 3}
+    StagesList:
+    - Count: 6
+      AnomalyIdsList:
+      - Dollhouse
+      - Bear
+      - Curtain
+      - Pyramid
+      - Ball
+      - Ring
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

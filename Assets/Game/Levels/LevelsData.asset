@@ -14,6 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelsData
   ChaptersArray:
   - LevelsArray:
+    - LevelId: Level4
+    - LevelId: Level5
+    RewardsList: []
+    LevelRewardsList: []
+    Title: Pet Shop
+    CulpritPortrait: {fileID: 21300000, guid: 753b2a0a63c8afe4ca8a99643a4d0977, type: 3}
+    CulpritCaption: Kesha flew off to the pirate party!
+    CulpritSceneImage: {fileID: 21300000, guid: d31dc0863ca19bb43a7c38c163aaeecc, type: 3}
+    CulpritSceneCaption: Pieces of eight! Cr-r-rackers!
+  - LevelsArray:
     - LevelId: Level1
     - LevelId: Level2
     - LevelId: Level3
@@ -25,6 +35,39 @@ MonoBehaviour:
     CulpritCaption: Judge Crumble ate the cake!
     CulpritSceneImage: {fileID: 0}
     CulpritSceneCaption: 
+  - LevelsArray:
+    - LevelId: Level6
+    - LevelId: Level7
+    - LevelId: Level8
+    RewardsList: []
+    LevelRewardsList: []
+    Title: Theater
+    CulpritPortrait: {fileID: 21300000, guid: 522b269223d904a41becd1101eeaa506, type: 3}
+    CulpritCaption: Old prompter Pete took the crown!
+    CulpritSceneImage: {fileID: 0}
+    CulpritSceneCaption: 
+  - LevelsArray:
+    - LevelId: Level9
+    - LevelId: Level10
+    - LevelId: Level11
+    RewardsList: []
+    LevelRewardsList: []
+    Title: Pumpkin Contest
+    CulpritPortrait: {fileID: 21300000, guid: 13dd8768e4ea6c4479044c428a29a4b5, type: 3}
+    CulpritCaption: Petey pumped up the pumpkin!
+    CulpritSceneImage: {fileID: 0}
+    CulpritSceneCaption: 
+  - LevelsArray:
+    - LevelId: Level12
+    - LevelId: Level13
+    - LevelId: Level14
+    RewardsList: []
+    LevelRewardsList: []
+    Title: Garden Wedding
+    CulpritPortrait: {fileID: 21300000, guid: 3c2021de443d478b926b229dfaf3c41d, type: 3}
+    CulpritCaption: Little flower girl Lisa took the ring!
+    CulpritSceneImage: {fileID: 0}
+    CulpritSceneCaption: 
   EvidenceFlightDuration: 0.6
   AllEvidenceDuration: 2.2
   CulpritRevealDuration: 2.5
@@ -33,10 +76,21 @@ MonoBehaviour:
   RevivePrice: {fileID: 11400000, guid: daa09f97a0669454495330815924a2e4, type: 2}
   ReviveTimer: 60
   Levels:
-  - LevelId: Level0
+  - LevelId: Level4
+  - LevelId: Level5
   - LevelId: Level1
   - LevelId: Level2
   - LevelId: Level3
+  - LevelId: Level6
+  - LevelId: Level7
+  - LevelId: Level8
+  - LevelId: Level9
+  - LevelId: Level10
+  - LevelId: Level11
+  - LevelId: Level12
+  - LevelId: Level13
+  - LevelId: Level14
+  - LevelId: Level0
   LoopStartLevel: 10
   _downloadReserveCount: 3
   _loopLevelCount: 29

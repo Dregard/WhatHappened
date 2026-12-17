@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level6
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: 10d2220b9c99e934dbe21b8b20447402, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: 3bd6340a27f15e146a6148bd327500dd, type: 3}
+    ClueName: Ruby
+    IntroText: The golden crown vanished right before the premiere of The Sleeping
+      Queen!
+    AnomaliesList:
+    - Id: Cushion
+      Image: {fileID: 21300000, guid: e5fb2ac81d8a5c846ac229cd7028a9d0, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.37777779
+        y: 0.33789062
+        width: 0.24313726
+        height: 0.087890625
+      HudText: The throne cushion is gone. Someone sat here.
+      Icon: {fileID: 21300000, guid: fc8d6fe5612f5e7449613f82b79e5db6, type: 3}
+    - Id: Helmet
+      Image: {fileID: 21300000, guid: df406e4c78eb1fb4ea1df1fc4a673ebb, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.24444444
+        y: 0.5595703
+        width: 0.12418301
+        height: 0.111328125
+      HudText: The armor is empty. That's a relief.
+      Icon: {fileID: 21300000, guid: 7128b9a2dc3bd77419328faafc7cac02, type: 3}
+    - Id: Rose
+      Image: {fileID: 21300000, guid: ef995c5f324130d4ab7df597cbf0d087, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.7254902
+        y: 0.3330078
+        width: 0.20392157
+        height: 0.103515625
+      HudText: Flowers before the premiere? Someone already got applause.
+      Icon: {fileID: 21300000, guid: baf116cf2506e0745b50e8a6ea2f7a29, type: 3}
+    - Id: Ruby
+      Image: {fileID: 21300000, guid: 00accea9934ec3a41ba5a3a62f2eedbb, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.61960787
+        y: 0.14746094
+        width: 0.15294118
+        height: 0.09375
+      HudText: A ruby from the crown!
+      Icon: {fileID: 21300000, guid: 3bd6340a27f15e146a6148bd327500dd, type: 3}
+    StagesList:
+    - Count: 4
+      AnomalyIdsList:
+      - Cushion
+      - Helmet
+      - Rose
+      - Ruby
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

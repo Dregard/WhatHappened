@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level10
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: 04ad5d65bfd0dd141b5e0ca112e388c6, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: 9f9bcb2c95bb17649b2cb74d43e1432f, type: 3}
+    ClueName: Valve patch
+    IntroText: The vegetable contest. The judge eyes the giant pumpkin suspiciously.
+    AnomaliesList:
+    - Id: Rosette
+      Image: {fileID: 21300000, guid: c92473400974b06408269fcadcff6b47, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.23267974
+        y: 0.47753906
+        width: 0.1751634
+        height: 0.16796875
+      HudText: A suspiciously easy win.
+      Icon: {fileID: 21300000, guid: c41c76781d0b591468ec381f151d69d9, type: 3}
+    - Id: Crow
+      Image: {fileID: 21300000, guid: 65d55887c99303f42844d6ea5291fd23, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.081045754
+        y: 0.6669922
+        width: 0.13725491
+        height: 0.12890625
+      HudText: The crow votes against.
+      Icon: {fileID: 21300000, guid: c1b9d374d57d9a3469e55e9e9979f37c, type: 3}
+    - Id: Magnifier
+      Image: {fileID: 21300000, guid: f1b5c59cedd48654ea72562982f52055, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.551634
+        y: 0.43847656
+        width: 0.18169935
+        height: 0.22167969
+      HudText: The judge smells a rat too.
+      Icon: {fileID: 21300000, guid: 0fcfba81fa1406d40ac643bb9c05d07f, type: 3}
+    - Id: Zucchini
+      Image: {fileID: 21300000, guid: b22be82c141d2a34687229e6482b5c96, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.009150327
+        y: 0.28125
+        width: 0.3254902
+        height: 0.11621094
+      HudText: The zucchini couldn't take the competition.
+      Icon: {fileID: 21300000, guid: 32fbcb7649ff0a247a71bce91391472a, type: 3}
+    - Id: Patch
+      Image: {fileID: 21300000, guid: f05d01d303a519e439748f9bf14709fb, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.45751634
+        y: 0.48046875
+        width: 0.08888889
+        height: 0.059570312
+      HudText: A valve! The pumpkin was pumped up.
+      Icon: {fileID: 21300000, guid: 9f9bcb2c95bb17649b2cb74d43e1432f, type: 3}
+    StagesList:
+    - Count: 5
+      AnomalyIdsList:
+      - Rosette
+      - Crow
+      - Magnifier
+      - Zucchini
+      - Patch
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

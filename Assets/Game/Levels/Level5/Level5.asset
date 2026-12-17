@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level5
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: 64bf4be0251e4b94f8933ce3bdc75be7, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: c80eea15072efd546b0af27d993114f2, type: 3}
+    ClueName: Green feather
+    IntroText: The Blackbeard Cafe next door. Pirate music and... squawking?
+    AnomaliesList:
+    - Id: Chest
+      Image: {fileID: 21300000, guid: 449720720322e3141a18686940b4f86b, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.42222223
+        y: 0.26171875
+        width: 0.36078432
+        height: 0.18164062
+      HudText: Someone rummaged in the chest. Looking for treasure?
+      Icon: {fileID: 21300000, guid: d35939bf1aa3861439dcd313d8dc1edc, type: 3}
+    - Id: Hat
+      Image: {fileID: 21300000, guid: d27eb33fc6100034fbb1407ad8857658, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.27320263
+        y: 0.78515625
+        width: 0.3267974
+        height: 0.13671875
+      HudText: Someone tried on the hat while sitting on the chandelier.
+      Icon: {fileID: 21300000, guid: 4c32f9605ad79c14b81c8bdc13516038, type: 3}
+    - Id: Candle
+      Image: {fileID: 21300000, guid: f02e8cdb9d521264ba5c6016ab45c13f, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.02875817
+        y: 0.45117188
+        width: 0.11503268
+        height: 0.1875
+      HudText: It was blown out by flapping wings.
+      Icon: {fileID: 21300000, guid: a925c80e4785d894081a833a13c24626, type: 3}
+    - Id: Feather
+      Image: {fileID: 21300000, guid: a5fb5cbf2c1eb5c44b94cc4913d304cf, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.18169935
+        y: 0.33984375
+        width: 0.15816994
+        height: 0.091796875
+      HudText: A green feather, just like Kesha's!
+      Icon: {fileID: 21300000, guid: c80eea15072efd546b0af27d993114f2, type: 3}
+    StagesList:
+    - Count: 4
+      AnomalyIdsList:
+      - Chest
+      - Hat
+      - Candle
+      - Feather
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

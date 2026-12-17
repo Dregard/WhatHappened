@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level13
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: aa1ac015546517f45ad33723cb6e1fdd, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: e8ca7b1c4f52d8546bf08d83d60fc4da, type: 3}
+    ClueName: Little shoe
+    IntroText: The banquet tent. The host is at a loss for words.
+    AnomaliesList:
+    - Id: Cake
+      Image: {fileID: 21300000, guid: 6113ea11b9e0aa64a98c4769d69ded08, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.23006536
+        y: 0.50390625
+        width: 0.18431373
+        height: 0.14257812
+      HudText: Someone bumped the cake and played with the figures.
+      Icon: {fileID: 21300000, guid: b7a8f17107b5b1d4a85810bc4caa04ac, type: 3}
+    - Id: Glass
+      Image: {fileID: 21300000, guid: a663dd292f617b2449979356b441d353, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.08366013
+        y: 0.2421875
+        width: 0.14640523
+        height: 0.14941406
+      HudText: Someone drank the lemonade to the newlyweds' health.
+      Icon: {fileID: 21300000, guid: 0620e6c416bb9c147bb98f8697a62fb4, type: 3}
+    - Id: Balloon
+      Image: {fileID: 21300000, guid: f172e744d40144648a950dadcaeed708, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.42091504
+        y: 0.6269531
+        width: 0.15816994
+        height: 0.2109375
+      HudText: A balloon that slipped out of little hands.
+      Icon: {fileID: 21300000, guid: 9b37c89b43e537a43b17b9113f4d1a82, type: 3}
+    - Id: Mic
+      Image: {fileID: 21300000, guid: 03ac64f64bb9344429ebf60e3e2a531f, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.627451
+        y: 0.41503906
+        width: 0.1124183
+        height: 0.12109375
+      HudText: The host dropped the mic to look for the ring.
+      Icon: {fileID: 21300000, guid: 3bb1c743624013740a49dc0d68c2f9b5, type: 3}
+    - Id: Shoe
+      Image: {fileID: 21300000, guid: 95cc4e544da0cef42b1ea3fa04164b0d, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.35816994
+        y: 0.001953125
+        width: 0.16601308
+        height: 0.095703125
+      HudText: A very small shoe.
+      Icon: {fileID: 21300000, guid: e8ca7b1c4f52d8546bf08d83d60fc4da, type: 3}
+    StagesList:
+    - Count: 5
+      AnomalyIdsList:
+      - Cake
+      - Glass
+      - Balloon
+      - Mic
+      - Shoe
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

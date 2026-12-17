@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level9
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: 424b6d16987b4b745afe06e1bce2d26f, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: 7ce60452c554a16409f5a358f11b6821, type: 3}
+    ClueName: Bicycle pump
+    IntroText: Grandpa Simon's pumpkin doubled overnight. The neighbors cry foul!
+    AnomaliesList:
+    - Id: Gate
+      Image: {fileID: 21300000, guid: c6a269581ddcdd04e8ed69e33ffbe285, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.32941177
+        y: 0.109375
+        width: 0.36078432
+        height: 0.26757812
+      HudText: Someone came into the garden at night.
+      Icon: {fileID: 21300000, guid: 72164c9e1dac87a40bdf788bf6bfeb45, type: 3}
+    - Id: Cap
+      Image: {fileID: 21300000, guid: f86cd41c67facdf48b7dc147a9aeeece, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.2535948
+        y: 0.69433594
+        width: 0.27058825
+        height: 0.15429688
+      HudText: The scarecrow got a new outfit. Why?
+      Icon: {fileID: 21300000, guid: 758cf14492c651242859c6e5927e5aa7, type: 3}
+    - Id: Chicken
+      Image: {fileID: 21300000, guid: ce5fc91a3f1c95049aa3bc4087065c15, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.1385621
+        y: 0.28515625
+        width: 0.18692811
+        height: 0.16894531
+      HudText: The chicken is a witness, but she isn't talking.
+      Icon: {fileID: 21300000, guid: 63bacfdacb78348428632d28f0f0db75, type: 3}
+    - Id: Pump
+      Image: {fileID: 21300000, guid: e060075e04843b64f95df81d9d522a83, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.39477125
+        y: 0.01171875
+        width: 0.2653595
+        height: 0.09765625
+      HudText: Why is there a pump in a vegetable garden?
+      Icon: {fileID: 21300000, guid: 7ce60452c554a16409f5a358f11b6821, type: 3}
+    StagesList:
+    - Count: 4
+      AnomalyIdsList:
+      - Gate
+      - Cap
+      - Chicken
+      - Pump
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

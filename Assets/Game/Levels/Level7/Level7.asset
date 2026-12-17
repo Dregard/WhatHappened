@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level7
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: 6aa0fb60f8d8d9441916e6e45a258c24, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: bcf9b696c5a79f84f9c9845f07073e1c, type: 3}
+    ClueName: Pince-nez
+    IntroText: The dressing room. The actress swears she saw nothing.
+    AnomaliesList:
+    - Id: Mannequin
+      Image: {fileID: 21300000, guid: c492f31214735ca4eb3193b614009b48, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.2888889
+        y: 0.609375
+        width: 0.2496732
+        height: 0.21777344
+      HudText: The wig is gone too? Someone tried on a royal look.
+      Icon: {fileID: 21300000, guid: 03c771e6e0b187d41b86868887b47207, type: 3}
+    - Id: Roses
+      Image: {fileID: 21300000, guid: d5a2a3ade43c0db43a0cff0dee343af0, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.29411766
+        y: 0.47460938
+        width: 0.19084968
+        height: 0.13378906
+      HudText: These flowers from fans have been waiting a long time.
+      Icon: {fileID: 21300000, guid: f6ecb67737b8eca4f80a0adfe0aaf22d, type: 3}
+    - Id: Cat
+      Image: {fileID: 21300000, guid: b6226b3c8bc0ac149879652876e1a5f8, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.3764706
+        y: 0.087890625
+        width: 0.34640524
+        height: 0.14355469
+      HudText: The cat didn't buy a ticket to the premiere.
+      Icon: {fileID: 21300000, guid: 9c4d4efdbc0905d4db1b100d16d2f79a, type: 3}
+    - Id: PinceNez
+      Image: {fileID: 21300000, guid: 7bb7c5ee860e7674896490331d2b4901, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.13594772
+        y: 0.19824219
+        width: 0.20784314
+        height: 0.20214844
+      HudText: Worn by someone who reads a lot... from a script.
+      Icon: {fileID: 21300000, guid: bcf9b696c5a79f84f9c9845f07073e1c, type: 3}
+    StagesList:
+    - Count: 4
+      AnomalyIdsList:
+      - Mannequin
+      - Roses
+      - Cat
+      - PinceNez
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

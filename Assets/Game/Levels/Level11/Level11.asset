@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level11
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: adb2d3a03d46e0f48887c76621f05534, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: 46e9c708755b51f41af67a34444deb2b, type: 3}
+    ClueName: Ball box
+    IntroText: The hayloft above the shed. Grandson Petey is reading a comic... innocently.
+    AnomaliesList:
+    - Id: Tape
+      Image: {fileID: 21300000, guid: bad1cfd7206ffb746b74882bbc74c828, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.5137255
+        y: 0.47558594
+        width: 0.1124183
+        height: 0.06347656
+      HudText: Gray tape, just like the patch on the pumpkin.
+      Icon: {fileID: 21300000, guid: df567e25c1535d046b95929ad44ce688, type: 3}
+    - Id: FloorPump
+      Image: {fileID: 21300000, guid: ced6112b4438dbb48851fa4f89810859, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.010457517
+        y: 0.23144531
+        width: 0.18039216
+        height: 0.19628906
+      HudText: A pump! You could inflate anything with it.
+      Icon: {fileID: 21300000, guid: abc81b23c1f850648a4b4e7bce4048d4, type: 3}
+    - Id: Bucket
+      Image: {fileID: 21300000, guid: 1194bd30b9e072f41828a96ac41dae28, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.26928106
+        y: 0
+        width: 0.27189544
+        height: 0.19335938
+      HudText: Someone was in a hurry here.
+      Icon: {fileID: 21300000, guid: f6a8609653d4d25448e943fcec055f23, type: 3}
+    - Id: Cat
+      Image: {fileID: 21300000, guid: 7d7421741e6ba2e49bd58bb90c6e0c5c, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.5777778
+        y: 0.09277344
+        width: 0.23921569
+        height: 0.12988281
+      HudText: The cat saw everything, but won't tell.
+      Icon: {fileID: 21300000, guid: ba4ca224cc45c5a409f9a9b93029a946, type: 3}
+    - Id: BallBox
+      Image: {fileID: 21300000, guid: 2cfdb54ec3ab0e54695c9c2c57538cac, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.63398695
+        y: 0.33496094
+        width: 0.27189544
+        height: 0.12402344
+      HudText: The box from a giant ball is gone. The ball must be inside the pumpkin!
+      Icon: {fileID: 21300000, guid: 46e9c708755b51f41af67a34444deb2b, type: 3}
+    StagesList:
+    - Count: 5
+      AnomalyIdsList:
+      - Tape
+      - FloorPump
+      - Bucket
+      - Cat
+      - BallBox
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0
