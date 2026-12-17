@@ -16,7 +16,8 @@ MonoBehaviour:
   - LevelsArray:
     - LevelId: Level4
     - LevelId: Level5
-    RewardsList: []
+    RewardsList:
+    - {fileID: 11400000, guid: 60fcfd6a89f23d643a030dc1605891a5, type: 2}
     LevelRewardsList: []
     Title: Pet Shop
     CulpritPortrait: {fileID: 21300000, guid: 753b2a0a63c8afe4ca8a99643a4d0977, type: 3}
@@ -39,7 +40,8 @@ MonoBehaviour:
     - LevelId: Level6
     - LevelId: Level7
     - LevelId: Level8
-    RewardsList: []
+    RewardsList:
+    - {fileID: 11400000, guid: 60fcfd6a89f23d643a030dc1605891a5, type: 2}
     LevelRewardsList: []
     Title: Theater
     CulpritPortrait: {fileID: 21300000, guid: 522b269223d904a41becd1101eeaa506, type: 3}
@@ -50,7 +52,8 @@ MonoBehaviour:
     - LevelId: Level9
     - LevelId: Level10
     - LevelId: Level11
-    RewardsList: []
+    RewardsList:
+    - {fileID: 11400000, guid: 60fcfd6a89f23d643a030dc1605891a5, type: 2}
     LevelRewardsList: []
     Title: Pumpkin Contest
     CulpritPortrait: {fileID: 21300000, guid: 13dd8768e4ea6c4479044c428a29a4b5, type: 3}
@@ -61,7 +64,8 @@ MonoBehaviour:
     - LevelId: Level12
     - LevelId: Level13
     - LevelId: Level14
-    RewardsList: []
+    RewardsList:
+    - {fileID: 11400000, guid: 60fcfd6a89f23d643a030dc1605891a5, type: 2}
     LevelRewardsList: []
     Title: Garden Wedding
     CulpritPortrait: {fileID: 21300000, guid: 3c2021de443d478b926b229dfaf3c41d, type: 3}
