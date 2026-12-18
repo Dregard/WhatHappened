@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level19
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: c06537d047d7d1e429a1b107caed0669, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: 14f8b0cdabd0e9846b2f7eac3d4d9348, type: 3}
+    ClueName: Cassette
+    IntroText: The Egyptian hall. Something strange happened here at night.
+    AnomaliesList:
+    - Id: Showcase
+      Image: {fileID: 21300000, guid: 00048925c911bd74e9666e5b037dd7ba, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.70849675
+        y: 0.203125
+        width: 0.18300654
+        height: 0.20214844
+      HudText: Someone opened the case and lit up the crystal.
+      Icon: {fileID: 21300000, guid: ff633c2341b20ee47b91009007504239, type: 3}
+    - Id: Sarcophagus
+      Image: {fileID: 21300000, guid: 4745dc7df8230414baea7d52d3fbd856, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.28104576
+        y: 0.107421875
+        width: 0.40653595
+        height: 0.7363281
+      HudText: The mummy is still inside. Phew.
+      Icon: {fileID: 21300000, guid: 37957976890187741a0906d51f8445ae, type: 3}
+    - Id: Cat
+      Image: {fileID: 21300000, guid: 56e615a199fc63e4cb047f62f0223aee, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.018300654
+        y: 0.31054688
+        width: 0.1751634
+        height: 0.2763672
+      HudText: The cat saw something last night too.
+      Icon: {fileID: 21300000, guid: 26a95e6e16b32cc4f96ef2f64b9c542c, type: 3}
+    - Id: Extinguisher
+      Image: {fileID: 21300000, guid: 86cac0f9601d1d440aad2b5a20280828, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.6901961
+        y: 0.40722656
+        width: 0.13986929
+        height: 0.234375
+      HudText: The extinguisher is gone. Making room?
+      Icon: {fileID: 21300000, guid: 37c091ec5443a3a44ab83e4558b74033, type: 3}
+    - Id: Torch
+      Image: {fileID: 21300000, guid: 096aba5e8646cf0448413603b1f3abe8, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0
+        y: 0.66308594
+        width: 0.27973858
+        height: 0.22167969
+      HudText: Someone needed darkness here.
+      Icon: {fileID: 21300000, guid: bb672597ce3f25946b35e7e61a869ad8, type: 3}
+    - Id: Cassette
+      Image: {fileID: 21300000, guid: 5d4266bc14251d741853a3ab964de2d6, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.49803922
+        y: 0.0029296875
+        width: 0.21830066
+        height: 0.09082031
+      HudText: '"Lizard Dance"? Someone dances to this music.'
+      Icon: {fileID: 21300000, guid: 14f8b0cdabd0e9846b2f7eac3d4d9348, type: 3}
+    StagesList:
+    - Count: 6
+      AnomalyIdsList:
+      - Showcase
+      - Sarcophagus
+      - Cat
+      - Extinguisher
+      - Torch
+      - Cassette
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

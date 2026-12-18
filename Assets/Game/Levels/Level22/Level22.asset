@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level22
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: 80a5ce25671e52a45a3b7e27d519f8c9, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: d5d546ec4f50254418c156813a87ffe7, type: 3}
+    ClueName: Gray feather
+    IntroText: The ship's restaurant. Mrs. Gold shows off her Blue Seagull necklace.
+    AnomaliesList:
+    - Id: Candles
+      Image: {fileID: 21300000, guid: 07c603600408bb140ba646895a64c8ab, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.4379085
+        y: 0.32617188
+        width: 0.13464053
+        height: 0.19335938
+      HudText: The candles blew out when the door opened.
+      Icon: {fileID: 21300000, guid: 7b45e24da0eead94a95ffb6e17f8b993, type: 3}
+    - Id: Piano
+      Image: {fileID: 21300000, guid: f5ceb68589ae21046b55a3306f2c8359, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.4379085
+        y: 0.5361328
+        width: 0.44313726
+        height: 0.2734375
+      HudText: The pianist stopped playing.
+      Icon: {fileID: 21300000, guid: d17d5134017197742b880f13996a19d6, type: 3}
+    - Id: Necklace
+      Image: {fileID: 21300000, guid: 36c61823200e7be47b679ae2edd406ed, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.16470589
+        y: 0.4111328
+        width: 0.15686275
+        height: 0.10644531
+      HudText: The necklace is gone!
+      Icon: {fileID: 21300000, guid: e6b8322d88eb9da44a37bd026bea9bf6, type: 3}
+    - Id: Vase
+      Image: {fileID: 21300000, guid: e62554a6557b39f42a4f6165396c0eec, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.6052288
+        y: 0.27734375
+        width: 0.22091503
+        height: 0.1875
+      HudText: Someone knocked the vase with a cloak sleeve.
+      Icon: {fileID: 21300000, guid: 5bea1f3275a0d99458c7635fa23da61f, type: 3}
+    - Id: Feather
+      Image: {fileID: 21300000, guid: ddb773921c09f0a4587fc2b7c81f6ffa, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.4862745
+        y: 0.18261719
+        width: 0.12810458
+        height: 0.05859375
+      HudText: Where would a pigeon come from in a restaurant?
+      Icon: {fileID: 21300000, guid: d5d546ec4f50254418c156813a87ffe7, type: 3}
+    StagesList:
+    - Count: 5
+      AnomalyIdsList:
+      - Candles
+      - Piano
+      - Necklace
+      - Vase
+      - Feather
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

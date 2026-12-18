@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level17
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: 15212a784c1beb444bd1c21b38cb81e3, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: 45a3b193fc4220d4083c2759cfa18f63, type: 3}
+    ClueName: Drumsticks
+    IntroText: Backstage before the concert. Mitya looks very pleased.
+    AnomaliesList:
+    - Id: Notes
+      Image: {fileID: 21300000, guid: 74c8cd6238ab2714088d134abb0c578b, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.84444445
+        y: 0.3076172
+        width: 0.15555556
+        height: 0.15332031
+      HudText: No sheet music needed today.
+      Icon: {fileID: 21300000, guid: bc9c2087ce3277a46a454f419a1ce7fb, type: 3}
+    - Id: Cup
+      Image: {fileID: 21300000, guid: 6631344b5190cad4ba58ddf3bf9c186e, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.5751634
+        y: 0.5546875
+        width: 0.11895425
+        height: 0.056640625
+      HudText: Someone was in a big hurry.
+      Icon: {fileID: 21300000, guid: a119f43325e9ea04e8bf843763245706, type: 3}
+    - Id: Tambourine
+      Image: {fileID: 21300000, guid: 693619323bc598749bcab04be3aa24aa, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.4993464
+        y: 0.0859375
+        width: 0.41699347
+        height: 0.15625
+      HudText: Someone dug through the props for something to drum on.
+      Icon: {fileID: 21300000, guid: 22dd4d4e9986f1749b13bc984d968f14, type: 3}
+    - Id: Mohawk
+      Image: {fileID: 21300000, guid: 90ea24e95035d444d8dae9b8f94ad877, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.14509805
+        y: 0.3935547
+        width: 0.20915033
+        height: 0.18164062
+      HudText: A violinist? No, a real rocker!
+      Icon: {fileID: 21300000, guid: fbcd01a7b47fba54ca56862c2563513c, type: 3}
+    - Id: Drumsticks
+      Image: {fileID: 21300000, guid: a48048a13c8ba5e409e2805911f592b8, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.26666668
+        y: 0.24804688
+        width: 0.21176471
+        height: 0.08886719
+      HudText: Drumsticks in a violinist's hands!
+      Icon: {fileID: 21300000, guid: 45a3b193fc4220d4083c2759cfa18f63, type: 3}
+    StagesList:
+    - Count: 5
+      AnomalyIdsList:
+      - Notes
+      - Cup
+      - Tambourine
+      - Mohawk
+      - Drumsticks
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

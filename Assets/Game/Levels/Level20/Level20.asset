@@ -1,0 +1,129 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level20
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: 7acf75caf2c7cbd4d917e37fbb3a1353, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: 624f27078f6e7da41892f2ce2080dada, type: 3}
+    ClueName: Calendar
+    IntroText: The guard's booth. Old Pavlych is on his night shift.
+    AnomaliesList:
+    - Id: Monitor
+      Image: {fileID: 21300000, guid: 5f926667090656049a43fde0821c511b, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.09150327
+        y: 0.68066406
+        width: 0.14901961
+        height: 0.13085938
+      HudText: The dinosaur hall camera was switched off.
+      Icon: {fileID: 21300000, guid: a3a46452c7888cf498d04c7daba42598, type: 3}
+    - Id: Cap
+      Image: {fileID: 21300000, guid: 3703a9d868d51d547b182fd3baabb2f3, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.8261438
+        y: 0.41503906
+        width: 0.17385621
+        height: 0.29101562
+      HudText: The guard took off his uniform.
+      Icon: {fileID: 21300000, guid: aa3bf9dbfd370ba459f2763de7a0b737, type: 3}
+    - Id: Cup
+      Image: {fileID: 21300000, guid: 7ec939b68bb94b14881f3a660e9151e3, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.24183007
+        y: 0.3466797
+        width: 0.1633987
+        height: 0.18359375
+      HudText: The guard had a good snack before his shift.
+      Icon: {fileID: 21300000, guid: 2e489e5f3c9ac74409cc37a617289724, type: 3}
+    - Id: Clock
+      Image: {fileID: 21300000, guid: 27792eb13f5103645a1281379a836c3c, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.6117647
+        y: 0.671875
+        width: 0.11111111
+        height: 0.076171875
+      HudText: Someone changed the time. The night flew by.
+      Icon: {fileID: 21300000, guid: bf2cedebeaa0efb48b8a4a79277fd430, type: 3}
+    - Id: Tail
+      Image: {fileID: 21300000, guid: 829973a87f10c764a94edfbf688b7fa1, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.70980394
+        y: 0.46875
+        width: 0.11503268
+        height: 0.10253906
+      HudText: A tail! A plush one.
+      Icon: {fileID: 21300000, guid: 675b9f6104a9ff848a0bd4c655b5c295, type: 3}
+    - Id: Dumbbells
+      Image: {fileID: 21300000, guid: 55c7a59f93b77e540a45749b2faa5eb4, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.05751634
+        y: 0.005859375
+        width: 0.3124183
+        height: 0.16796875
+      HudText: The dumbbells were moved out of the way.
+      Icon: {fileID: 21300000, guid: 4473df80fbd64b4498d92392c09b6f0d, type: 3}
+    - Id: Calendar
+      Image: {fileID: 21300000, guid: a97f7729c2235904a8f6ffcb6016294a, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.3882353
+        y: 0.55371094
+        width: 0.1882353
+        height: 0.15722656
+      HudText: 'A note on every day: nightly rehearsals!'
+      Icon: {fileID: 21300000, guid: 624f27078f6e7da41892f2ce2080dada, type: 3}
+    StagesList:
+    - Count: 7
+      AnomalyIdsList:
+      - Monitor
+      - Cap
+      - Cup
+      - Clock
+      - Tail
+      - Dumbbells
+      - Calendar
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

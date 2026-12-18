@@ -72,6 +72,56 @@ MonoBehaviour:
     CulpritCaption: Little flower girl Lisa took the ring!
     CulpritSceneImage: {fileID: 0}
     CulpritSceneCaption: 
+  - LevelsArray:
+    - LevelId: Level15
+    - LevelId: Level16
+    - LevelId: Level17
+    RewardsList:
+    - {fileID: 11400000, guid: 60fcfd6a89f23d643a030dc1605891a5, type: 2}
+    LevelRewardsList: []
+    Title: Music School
+    CulpritPortrait: {fileID: 21300000, guid: 9ad4ca296485be24682bb3da2b4ea2e1, type: 3}
+    CulpritCaption: Mitya hid his own violin!
+    CulpritSceneImage: {fileID: 0}
+    CulpritSceneCaption: 
+  - LevelsArray:
+    - LevelId: Level18
+    - LevelId: Level19
+    - LevelId: Level20
+    RewardsList:
+    - {fileID: 11400000, guid: 60fcfd6a89f23d643a030dc1605891a5, type: 2}
+    LevelRewardsList: []
+    Title: Museum Night
+    CulpritPortrait: {fileID: 21300000, guid: 85ec50adbecdd0645bf94abeb4047499, type: 3}
+    CulpritCaption: Old guard Pavlych was the dinosaur!
+    CulpritSceneImage: {fileID: 0}
+    CulpritSceneCaption: 
+  - LevelsArray:
+    - LevelId: Level21
+    - LevelId: Level22
+    - LevelId: Level23
+    - LevelId: Level24
+    - LevelId: Level25
+    RewardsList:
+    - {fileID: 11400000, guid: 60fcfd6a89f23d643a030dc1605891a5, type: 2}
+    LevelRewardsList: []
+    Title: Cruise Ship
+    CulpritPortrait: {fileID: 21300000, guid: 973340e235237ac4e9cd466018e7b92e, type: 3}
+    CulpritCaption: Great Balthazar made the necklace vanish!
+    CulpritSceneImage: {fileID: 0}
+    CulpritSceneCaption: 
+  - LevelsArray:
+    - LevelId: Level26
+    - LevelId: Level27
+    - LevelId: Level28
+    RewardsList:
+    - {fileID: 11400000, guid: 60fcfd6a89f23d643a030dc1605891a5, type: 2}
+    LevelRewardsList: []
+    Title: School
+    CulpritPortrait: {fileID: 21300000, guid: 932e2c444fe5d024d9edb42123c5c900, type: 3}
+    CulpritCaption: The principal spilled coffee on the tests!
+    CulpritSceneImage: {fileID: 0}
+    CulpritSceneCaption: 
   EvidenceFlightDuration: 0.6
   AllEvidenceDuration: 2.2
   CulpritRevealDuration: 2.5
@@ -94,6 +144,20 @@ MonoBehaviour:
   - LevelId: Level12
   - LevelId: Level13
   - LevelId: Level14
+  - LevelId: Level15
+  - LevelId: Level16
+  - LevelId: Level17
+  - LevelId: Level18
+  - LevelId: Level19
+  - LevelId: Level20
+  - LevelId: Level21
+  - LevelId: Level22
+  - LevelId: Level23
+  - LevelId: Level24
+  - LevelId: Level25
+  - LevelId: Level26
+  - LevelId: Level27
+  - LevelId: Level28
   - LevelId: Level0
   LoopStartLevel: 10
   _downloadReserveCount: 3

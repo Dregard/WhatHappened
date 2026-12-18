@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level28
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: 790e2b9bd229b1e46a46677526921fd7, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: 2b32724abb771c249a24909f73be14f0, type: 3}
+    ClueName: Hair dryer
+    IntroText: The assembly hall before the parent meeting.
+    AnomaliesList:
+    - Id: Carafe
+      Image: {fileID: 21300000, guid: add12b809c75e284c94052dae85c647f, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.68619794
+        y: 0.35351562
+        width: 0.092447914
+        height: 0.12792969
+      HudText: The principal is very nervous.
+      Icon: {fileID: 21300000, guid: 74f71596e3b84cb4dbbc029de8f89072, type: 3}
+    - Id: Chair
+      Image: {fileID: 21300000, guid: 0c7e6959d79622747b8180f1b6785ad2, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.34960938
+        y: 0
+        width: 0.29166666
+        height: 0.20703125
+      HudText: Someone came and left already.
+      Icon: {fileID: 21300000, guid: 4d6ab0b503a413641b4eb7fb9b241baf, type: 3}
+    - Id: Papers
+      Image: {fileID: 21300000, guid: bc437677871d9914ca0759c562515986, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.38541666
+        y: 0.44189453
+        width: 0.22786458
+        height: 0.087402344
+      HudText: The very same tests, already dry.
+      Icon: {fileID: 21300000, guid: 7c2fe5a10b1922f4ca68c6a8d2494704, type: 3}
+    - Id: Plant
+      Image: {fileID: 21300000, guid: bd0482d287f9a9f438dedcd9681c4bb3, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.15494792
+        y: 0.2758789
+        width: 0.20182292
+        height: 0.328125
+      HudText: Did someone water it with coffee?
+      Icon: {fileID: 21300000, guid: 92c94582f6a48684a964404f09c2b6f8, type: 3}
+    - Id: Briefcase
+      Image: {fileID: 21300000, guid: 216567e7d11cd8c4092504b272e77258, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.7792969
+        y: 0.34814453
+        width: 0.20507812
+        height: 0.125
+      HudText: A hair dryer in the principal's briefcase!
+      Icon: {fileID: 21300000, guid: 2b32724abb771c249a24909f73be14f0, type: 3}
+    StagesList:
+    - Count: 5
+      AnomalyIdsList:
+      - Carafe
+      - Chair
+      - Papers
+      - Plant
+      - Briefcase
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

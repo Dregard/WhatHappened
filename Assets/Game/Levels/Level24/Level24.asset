@@ -1,0 +1,129 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level24
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: 929a81e295fee024091dee03c0953a42, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: 26c0e883e9180f24e8326ff91c79938a, type: 3}
+    ClueName: Top hat
+    IntroText: The show stage of the Great Balthazar.
+    AnomaliesList:
+    - Id: Gloves
+      Image: {fileID: 21300000, guid: 018e0895d5ca2c447857f16751bf6af8, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.55947715
+        y: 0.25585938
+        width: 0.14379086
+        height: 0.1171875
+      HudText: Gloves on, so no fingerprints?
+      Icon: {fileID: 21300000, guid: 08cd98b58152fae43931d68bc5e01fbd, type: 3}
+    - Id: Cabinet
+      Image: {fileID: 21300000, guid: 96448fb5dde01e0428014d444f8c4c99, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.045751635
+        y: 0.19042969
+        width: 0.24183007
+        height: 0.3857422
+      HudText: The box is empty.
+      Icon: {fileID: 21300000, guid: a46d3d212e9f8b744a2260d72c287394, type: 3}
+    - Id: Cage
+      Image: {fileID: 21300000, guid: bcecb99bcefab874fb0bdc1b801a5d8e, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.6287582
+        y: 0.4736328
+        width: 0.14248367
+        height: 0.12988281
+      HudText: The pigeon escaped. That's where the feather came from.
+      Icon: {fileID: 21300000, guid: cadc855900bdd89499b0bb6bc71d69e7, type: 3}
+    - Id: Curtain
+      Image: {fileID: 21300000, guid: 7c54bc8793c103142993125a2eacd23f, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.4
+        y: 0.3935547
+        width: 0.17777778
+        height: 0.42285156
+      HudText: Someone slipped backstage.
+      Icon: {fileID: 21300000, guid: 22fbad596c92a7842952d497bfe9f933, type: 3}
+    - Id: Spotlight
+      Image: {fileID: 21300000, guid: 6e4de76b3de2a7c4fb694133c5f8facd, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.29803923
+        y: 0.8173828
+        width: 0.43006536
+        height: 0.18261719
+      HudText: Blue light, to match the necklace.
+      Icon: {fileID: 21300000, guid: ed6759f7f970cf640b6ca0a4b0b187e1, type: 3}
+    - Id: Poster
+      Image: {fileID: 21300000, guid: de6dc6eaaa911e84181a13e7f74243ae, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.827451
+        y: 0.4140625
+        width: 0.13725491
+        height: 0.12890625
+      HudText: The poster was torn. Is the performer leaving?
+      Icon: {fileID: 21300000, guid: fe61fbfe4a2b2114da2db6dc4827aece, type: 3}
+    - Id: TopHat
+      Image: {fileID: 21300000, guid: 055b8243cbb1d9b4fb2402959d6e75e1, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.4248366
+        y: 0.3359375
+        width: 0.13464053
+        height: 0.055664062
+      HudText: Something blue and shiny inside the top hat!
+      Icon: {fileID: 21300000, guid: 26c0e883e9180f24e8326ff91c79938a, type: 3}
+    StagesList:
+    - Count: 7
+      AnomalyIdsList:
+      - Gloves
+      - Cabinet
+      - Cage
+      - Curtain
+      - Spotlight
+      - Poster
+      - TopHat
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

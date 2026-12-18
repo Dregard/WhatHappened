@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level26
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: c7eb7a374f41aab4ba197011204b90c2, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: 126112e96fc7e1a44a60385166ece48e, type: 3}
+    ClueName: Coffee-stained tests
+    IntroText: All the year-end tests vanished the day before the parent meeting!
+    AnomaliesList:
+    - Id: Mug
+      Image: {fileID: 21300000, guid: 12f167363a3e7184cb5f80ffc8f7ce30, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.046875
+        y: 0.40429688
+        width: 0.1451823
+        height: 0.10449219
+      HudText: Someone left with their coffee.
+      Icon: {fileID: 21300000, guid: 379a90133c021014c864f2691078f5d4, type: 3}
+    - Id: Folders
+      Image: {fileID: 21300000, guid: ecbd998446afadb478af4b06cb8cf781, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.19335938
+        y: 0.43554688
+        width: 0.26822916
+        height: 0.16699219
+      HudText: Some of the folders are gone.
+      Icon: {fileID: 21300000, guid: 6cc89d5e300b92c49ad70125e1745835, type: 3}
+    - Id: Coffee
+      Image: {fileID: 21300000, guid: eecbee121153f3f49b7e8bcd64fbe188, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.35481772
+        y: 0.19677734
+        width: 0.1875
+        height: 0.088378906
+      HudText: Spilled coffee.
+      Icon: {fileID: 21300000, guid: 9b28e1dcfc30a3c46a8f424c05eb6c01, type: 3}
+    - Id: Blinds
+      Image: {fileID: 21300000, guid: c29c8ce9c9a77054a8a06a79cb3c2855, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.18033855
+        y: 0.61572266
+        width: 0.34049478
+        height: 0.20654297
+      HudText: Someone was hiding something here.
+      Icon: {fileID: 21300000, guid: 34ed6f992009fbd47ac7d25b4d001354, type: 3}
+    - Id: Bin
+      Image: {fileID: 21300000, guid: 38d09904c1fc02c45a01b493ac693ae8, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.79622394
+        y: 0.07519531
+        width: 0.20377605
+        height: 0.140625
+      HudText: Tests soaked in coffee!
+      Icon: {fileID: 21300000, guid: 126112e96fc7e1a44a60385166ece48e, type: 3}
+    StagesList:
+    - Count: 5
+      AnomalyIdsList:
+      - Mug
+      - Folders
+      - Coffee
+      - Blinds
+      - Bin
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

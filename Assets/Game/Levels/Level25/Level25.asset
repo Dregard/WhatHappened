@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level25
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: 9e9417854ad8071429d0d6977d95ecc5, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: a4f789e748b48da40b1a0f418824dd19, type: 3}
+    ClueName: Necklace
+    IntroText: The magician's cabin. The ship is almost in port.
+    AnomaliesList:
+    - Id: Suitcase
+      Image: {fileID: 21300000, guid: 80ea96d152d7ac44e9ae9a4f41a3d79a, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.35816994
+        y: 0.29101562
+        width: 0.3503268
+        height: 0.23730469
+      HudText: Someone is getting ready to go ashore.
+      Icon: {fileID: 21300000, guid: dfe270645ecf8e84bb92421c323b3339, type: 3}
+    - Id: Lifeboat
+      Image: {fileID: 21300000, guid: a175061272c4220469604335ac864fce, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.42091504
+        y: 0.6738281
+        width: 0.15686275
+        height: 0.076171875
+      HudText: The lifeboat is ready to be lowered.
+      Icon: {fileID: 21300000, guid: ea1b0c05307d86d49a1c1e045357d3f1, type: 3}
+    - Id: Map
+      Image: {fileID: 21300000, guid: fe2a3c67c19a46f4eba1bc2f8217113b, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0
+        y: 0.31054688
+        width: 0.2
+        height: 0.12695312
+      HudText: The harbor is circled on the map.
+      Icon: {fileID: 21300000, guid: bcf82a41dc20eb0488fda87ca49eb800, type: 3}
+    - Id: Bulb
+      Image: {fileID: 21300000, guid: a603a294c46ae714e9c20ea67b5ba8ff, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0
+        y: 0.44433594
+        width: 0.18954249
+        height: 0.39160156
+      HudText: No more need for makeup.
+      Icon: {fileID: 21300000, guid: 7957f73ab6fbb1740aeb51e70054267d, type: 3}
+    - Id: Binoculars
+      Image: {fileID: 21300000, guid: b93a9468033ecaf4a86d27c3ced2baf1, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.19869281
+        y: 0.6171875
+        width: 0.22091503
+        height: 0.140625
+      HudText: The binoculars were taken to watch the shore.
+      Icon: {fileID: 21300000, guid: d91cde1eb0e3c6545ab9b92859fe4e62, type: 3}
+    - Id: Necklace
+      Image: {fileID: 21300000, guid: 4edad76ceef912d41877cfa9184ab7fd, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.8039216
+        y: 0.051757812
+        width: 0.11895425
+        height: 0.060546875
+      HudText: The Blue Seagull! Hidden under the cloak.
+      Icon: {fileID: 21300000, guid: a4f789e748b48da40b1a0f418824dd19, type: 3}
+    StagesList:
+    - Count: 6
+      AnomalyIdsList:
+      - Suitcase
+      - Lifeboat
+      - Map
+      - Bulb
+      - Binoculars
+      - Necklace
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

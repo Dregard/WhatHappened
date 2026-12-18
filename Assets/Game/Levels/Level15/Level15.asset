@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level15
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: d7df1b70f8fe5d9498067f63845298c5, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: 3804ea3e78c99834eb6a6fc2b5153586, type: 3}
+    ClueName: Metronome
+    IntroText: Mitya's violin vanished an hour before the school concert!
+    AnomaliesList:
+    - Id: Stand
+      Image: {fileID: 21300000, guid: c69b64da242e7eb41a3020ad76d8a649, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.18954249
+        y: 0.09375
+        width: 0.5124183
+        height: 0.4033203
+      HudText: Someone knocked the music stand over on the way out.
+      Icon: {fileID: 21300000, guid: 49652727dc9cab0448f2196e256de3d8, type: 3}
+    - Id: Portrait
+      Image: {fileID: 21300000, guid: 9f2a7bcbd2007ee488b83a0df962a3d7, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.5934641
+        y: 0.67285156
+        width: 0.2
+        height: 0.18261719
+      HudText: The composer had better not see this.
+      Icon: {fileID: 21300000, guid: d2d9e32078062ee48931fc6ac74d2e0f, type: 3}
+    - Id: Metronome
+      Image: {fileID: 21300000, guid: c258ff4034b4706469b0955f7d8791a9, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.0379085
+        y: 0.66308594
+        width: 0.15424837
+        height: 0.13183594
+      HudText: The metronome is gone. Someone really needs a beat.
+      Icon: {fileID: 21300000, guid: 3804ea3e78c99834eb6a6fc2b5153586, type: 3}
+    StagesList:
+    - Count: 3
+      AnomalyIdsList:
+      - Stand
+      - Portrait
+      - Metronome
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

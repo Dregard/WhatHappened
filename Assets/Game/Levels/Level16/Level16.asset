@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level16
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: bb2e3d88b6f2f844f9bd3dfee673d265, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: a00e10bbbdb5e3c48835a681f67632b2, type: 3}
+    ClueName: Violin neck
+    IntroText: The storage room. A strange rumble came from here.
+    AnomaliesList:
+    - Id: Case
+      Image: {fileID: 21300000, guid: 61779400976771d42bd39838dcb21787, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.06797386
+        y: 0.7324219
+        width: 0.35424837
+        height: 0.12207031
+      HudText: The violin case is empty.
+      Icon: {fileID: 21300000, guid: e2c83cf47ad47fb428340aa7267ff53c, type: 3}
+    - Id: Cover
+      Image: {fileID: 21300000, guid: 609e468c39e5cf94786439ec428979ec, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.60915035
+        y: 0.27929688
+        width: 0.23660131
+        height: 0.12109375
+      HudText: Someone just uncovered the drums.
+      Icon: {fileID: 21300000, guid: 0e5f8925198c776469ed1eb6ecc020d3, type: 3}
+    - Id: Cymbal
+      Image: {fileID: 21300000, guid: 89b718fbd5169d34196e2bb2103c87ab, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.20130719
+        y: 0.43652344
+        width: 0.25751635
+        height: 0.0859375
+      HudText: Someone was just hitting this cymbal.
+      Icon: {fileID: 21300000, guid: 5b956b42d97d2b546a8efada0ba6ebb1, type: 3}
+    - Id: Mop
+      Image: {fileID: 21300000, guid: 86cc9f1c58151064bbee4b74eb0d6940, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.022222223
+        y: 0.1796875
+        width: 0.1764706
+        height: 0.41308594
+      HudText: Someone was cleaning up. Covering their tracks?
+      Icon: {fileID: 21300000, guid: 128b9bdef65de6e4caaf581a9689b061, type: 3}
+    - Id: Bucket
+      Image: {fileID: 21300000, guid: b9728e4f30ec4ef499555c67333ff7d6, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.46013072
+        y: 0.0068359375
+        width: 0.20261438
+        height: 0.16992188
+      HudText: A bucket makes a handy stool.
+      Icon: {fileID: 21300000, guid: 5cce3b3869b363d4fb1f16e9ceeecc62, type: 3}
+    - Id: Violin
+      Image: {fileID: 21300000, guid: dd54391cc07720244b1f65d539b3d64f, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.3503268
+        y: 0.17773438
+        width: 0.19869281
+        height: 0.15722656
+      HudText: The violin is hidden in the drum!
+      Icon: {fileID: 21300000, guid: a00e10bbbdb5e3c48835a681f67632b2, type: 3}
+    StagesList:
+    - Count: 6
+      AnomalyIdsList:
+      - Case
+      - Cover
+      - Cymbal
+      - Mop
+      - Bucket
+      - Violin
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

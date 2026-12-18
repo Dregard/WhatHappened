@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level21
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: a50d8064826de3f42b9e5c56d3d58d04, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: 896823a97f49e344c806d3570b8ad8d8, type: 3}
+    ClueName: Ace of spades
+    IntroText: Show night on a cruise ship. Three hours until port.
+    AnomaliesList:
+    - Id: Lounger
+      Image: {fileID: 21300000, guid: de74f3e8d326c304eaf46eed340c910e, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.29281047
+        y: 0.23046875
+        width: 0.35816994
+        height: 0.18652344
+      HudText: The sunbathers have all run off.
+      Icon: {fileID: 21300000, guid: 3ac88add69a40514d8bf502d36834800, type: 3}
+    - Id: Lifering
+      Image: {fileID: 21300000, guid: 0dbd7508e914cf54490e8484d32ff4fc, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.75816995
+        y: 0.3076172
+        width: 0.2130719
+        height: 0.14746094
+      HudText: The wind blew a life ring away.
+      Icon: {fileID: 21300000, guid: 2ccb209161706dd4ba96299e47f4d7f2, type: 3}
+    - Id: Flag
+      Image: {fileID: 21300000, guid: 5e233c8344db6e74f81f38c68c19efdf, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.13725491
+        y: 0.78808594
+        width: 0.24313726
+        height: 0.14550781
+      HudText: The captain changed the flag before port.
+      Icon: {fileID: 21300000, guid: 304ff61d34905ae46a06b0bbc3f94acb, type: 3}
+    - Id: Seagull
+      Image: {fileID: 21300000, guid: 530f56b8e33e1624fba0d142eec0b74f, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.83398694
+        y: 0.46191406
+        width: 0.13333334
+        height: 0.072265625
+      HudText: A real seagull. Not the one we need.
+      Icon: {fileID: 21300000, guid: 05d94acb3433aa54e90882ea1298ad88, type: 3}
+    - Id: Umbrella
+      Image: {fileID: 21300000, guid: 2db4ddec9007d6743b85826af86fbcbf, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0
+        y: 0.4267578
+        width: 0.5908497
+        height: 0.33789062
+      HudText: The wind is picking up.
+      Icon: {fileID: 21300000, guid: ee344250761fa6040ab42cd31b633c5e, type: 3}
+    - Id: Ace
+      Image: {fileID: 21300000, guid: e68a983f9161e384b9bee605bdd4140c, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.26143792
+        y: 0.017578125
+        width: 0.17385621
+        height: 0.08496094
+      HudText: A playing card from some magic trick.
+      Icon: {fileID: 21300000, guid: 896823a97f49e344c806d3570b8ad8d8, type: 3}
+    StagesList:
+    - Count: 6
+      AnomalyIdsList:
+      - Lounger
+      - Lifering
+      - Flag
+      - Seagull
+      - Umbrella
+      - Ace
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0

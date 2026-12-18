@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0695b1942b72463a9440d3868d69b419, type: 3}
+  m_Name: Level18
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Levels.LevelData
+  SearchData:
+    MainImage: {fileID: 21300000, guid: d9b236e9a506b3f45a22c594f90865f1, type: 3}
+    OriginalImage: {fileID: 0}
+    ClueImage: {fileID: 21300000, guid: 8c417471c80c95f42ac3fcf23d464191, type: 3}
+    ClueName: Plush scrap
+    IntroText: Every night the museum dinosaur moves. Is it a ghost?
+    AnomaliesList:
+    - Id: Skull
+      Image: {fileID: 21300000, guid: 090ca742843c2d04fb0359d37add0b6d, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.18431373
+        y: 0.5966797
+        width: 0.33464053
+        height: 0.20507812
+      HudText: Was the dinosaur looking around?
+      Icon: {fileID: 21300000, guid: 7d1c3ecd07c4ad9488766f4c00dd1f91, type: 3}
+    - Id: Sign
+      Image: {fileID: 21300000, guid: aadf51bf08b95f14b8864952e613aa13, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.45228758
+        y: 0.18554688
+        width: 0.23398693
+        height: 0.19433594
+      HudText: Knocked over by someone with a long tail.
+      Icon: {fileID: 21300000, guid: fad5e2e605bea5a43acd9817f84f825f, type: 3}
+    - Id: Rope
+      Image: {fileID: 21300000, guid: d17e6023c03bad04ead33e12ce50d813, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.6901961
+        y: 0.18554688
+        width: 0.16470589
+        height: 0.15429688
+      HudText: Someone stepped inside the barrier.
+      Icon: {fileID: 21300000, guid: 3e8f2f5a1c155774f88f9c1970be07c0, type: 3}
+    - Id: Footprint
+      Image: {fileID: 21300000, guid: b97ed810874ef7744ad34d280df71742, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.49411765
+        y: 0.01171875
+        width: 0.22091503
+        height: 0.11035156
+      HudText: A dinosaur footprint... far too fresh.
+      Icon: {fileID: 21300000, guid: 4712cac6663b9a84ea0612fd5bc77fd4, type: 3}
+    - Id: Plush
+      Image: {fileID: 21300000, guid: ba81b7cfbbed1134f94f7e18eda18b13, type: 3}
+      Bounds:
+        serializedVersion: 2
+        x: 0.848366
+        y: 0.37597656
+        width: 0.1503268
+        height: 0.11621094
+      HudText: Plush? Real dinosaurs never had plush.
+      Icon: {fileID: 21300000, guid: 8c417471c80c95f42ac3fcf23d464191, type: 3}
+    StagesList:
+    - Count: 5
+      AnomalyIdsList:
+      - Skull
+      - Sign
+      - Rope
+      - Footprint
+      - Plush
+    FindingDuration: 0.4
+    TransitionDuration: 0.3
+    Presentation:
+      PhotoDuration: 0.65
+      BoosterPhotoFlightDuration: 0.5
+      BoosterPhotoLabelsFadeDuration: 0.25
+      FadeDuration: 0.3
+      FlightDuration: 0.6
+      StarsDuration: 0.5
+      FlickerCount: 2
+      BlackoutDuration: 0.12
+      StartFingerDelay: 5
+      MarkerColor: {r: 0.3, g: 1, b: 0.5, a: 1}
+      MarkerWidth: 5
+      StarCount: 7
+      StarDistance: 100
+      StarSize: 28
+      StarColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+      MissLockCount: 3
+      MissLockWindow: 1
+      MissLockDuration: 2
+      MissLockDim: 0.35
+      MissLockWarning: Don't tap fast and at random!
+      ClosedColor: {r: 0.08, g: 0.1, b: 0.16, a: 1}
+      NarrativeDuration: 3
+      FindingSfx: GlassSnap
+      PhotoSfx: ButtonClick
+  LevelTime: 0
